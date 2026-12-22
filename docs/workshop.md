@@ -109,13 +109,18 @@ There are different ways to get access to GitHub Copilot:
 
 </div>
 
-## Fork the repository
+## Fork the repositories
 
-This workshop uses the following GitHub Repository: [Copilot Agentic Lab repository on GitHub](https://github.com/Philess/ghcp-agentic-modernisation-lab)
+The sample application is split into two independent repositories, like most real-world systems:
 
-This repository contains a code starter that will help you experiment all capabilities with GitHub Copilot. Take the time to look at the architecture design displayed.
+| Repository | Content |
+| --- | --- |
+| [order-service-backend](https://github.com/ABBARNABIL/order-service-backend) | The Spring Boot Order Service API that you will modernize. |
+| [order-service-frontend](https://github.com/ABBARNABIL/order-service-frontend) | The React (Vite) operations UI that consumes the API. |
 
-Start by creating **your own fork** of the repository by clicking on the `Fork` button on the top right of the repository page. It will create a copy of the repository in your own GitHub account and you will be free to make any changes you want.
+Working across separate repositories shows how GitHub Copilot keeps the context of a whole system, not only a single codebase.
+
+Start by creating **your own fork** of **both** repositories by clicking on the `Fork` button on the top right of each repository page. It will create a copy of each repository in your own GitHub account and you will be free to make any changes you want.
 
 ![fork repo](assets/fork-repo.png)
 
@@ -127,9 +132,9 @@ You can run GitHub Copilot CLI in GitHub Codespaces or on your local computer.
 
 **Option 1: Use GitHub Copilot CLI in Codespaces**
 
-The environment is already configured to work with [GitHub Codespaces](https://github.com/features/codespaces), you can find the configuration files in the *.devcontainer* folder.
+The backend repository is already configured to work with [GitHub Codespaces](https://github.com/features/codespaces), you can find the configuration files in its *.devcontainer* folder.
 
-To start programming just start a new codespace and you are ready to go, don't need to install anything.
+To start programming just start a new codespace **on your fork of `order-service-backend`** and you are ready to go, don't need to install anything.
 
 <div class="info" data-title="note">
 
@@ -142,10 +147,13 @@ To start programming just start a new codespace and you are ready to go, don't n
 After just a few seconds, you will be redirected to your Codespace environment, a full development environment ready to go in the browser.
 **You can start coding right away**, your environment and dependencies are already installed and configured.
 
-Open a terminal in the Codespace and launch GitHub Copilot CLI:
+Open a terminal in the Codespace, clone your frontend fork next to the backend
+(replace `<your-account>` with your GitHub account), and launch GitHub Copilot
+CLI with access to both repositories:
 
 ```bash
-copilot
+gh repo clone <your-account>/order-service-frontend ../order-service-frontend
+copilot --add-dir ../order-service-frontend
 ```
 
 Your GitHub account and Copilot license are available automatically in the
@@ -155,17 +163,27 @@ Codespace.
 
 Install [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
 
-Clone the repo locally. Start from your repo on GitHub.com and select Code => Local => copy URL to clipboard
+Clone both forks side by side. Start from each repo on GitHub.com and select Code => Local => copy URL to clipboard
 ![copy repo path to clipboard](assets/cli-copy-repo-url.png)
 
-And in target repo, open a new terminal and type:
+Then open a new terminal in a working folder and type:
 ```bash
-git clone *the_repo_path*
-cd ghcp-agentic-modernisation-lab
-copilot
+git clone *your_backend_repo_url* order-service-backend
+git clone *your_frontend_repo_url* order-service-frontend
+cd order-service-backend
+copilot --add-dir ../order-service-frontend
 ```
 
 Sign in with the GitHub account that has access to Copilot when prompted.
+
+<div class="info" data-title="note">
+
+> Copilot CLI works from the backend repository, the one you will modernize.
+> `--add-dir` grants it access to the frontend repository as well, so it can
+> reason about the whole system. In an existing session, you can do the same
+> with `/add-dir ../order-service-frontend`.
+
+</div>
 
 </div>
 
@@ -174,8 +192,18 @@ Sign in with the GitHub account that has access to Copilot when prompted.
 Install the [GitHub Copilot app](https://github.com/features/ai/github-app),
 launch it, and sign in with the GitHub account that has access to Copilot.
 
-Open your forked repository in the app, then create a new chat with
-`Ctrl+Shift+O`.
+**Create a Copilot Project for the Order Service**
+
+A Project groups several repositories so that Copilot sessions share the
+context of the whole system. Create a new Project named `Order Service`, then
+add your two forks to it as GitHub repositories:
+
+- `<your-account>/order-service-backend`
+- `<your-account>/order-service-frontend`
+
+![GitHub Copilot app menu for adding a local folder, GitHub repository, or repository URL](assets/add-repo.png)
+
+Open the `Order Service` Project, then create a new chat with `Ctrl+Shift+O`.
 
 ![GitHub Copilot app new chat](assets/ghcp-app-new-chat.png)
 
@@ -219,15 +247,12 @@ I need some tools to run a workshop. Help me install:
 
 ## How to run the code?
 
-Everything is detailed in the bundled
-[Order Service README](../app/Java%20-%20Spring%20Boot/Order%20Service/README.md).
-From the workshop repository root, first change to the application directory:
+Everything is detailed in each repository README:
 
-```bash
-cd "app/Java - Spring Boot/Order Service"
-```
+- [Order Service backend README](https://github.com/ABBARNABIL/order-service-backend#readme): run `mvn spring-boot:run` from the backend repository root. The API listens on `http://localhost:8080`.
+- [Order Service frontend README](https://github.com/ABBARNABIL/order-service-frontend#readme): run `npm install` and `npm run dev` from the frontend repository root. The UI listens on `http://localhost:5173` and proxies `/api` calls to the backend.
 
-Take a look at it, and be sure to run at least the front-end app before going further, it will be mandatory to complete the tutorial.
+Take a look at them, and be sure to run at least the front-end app before going further, it will be mandatory to complete the tutorial.
 
 ## Help us improve this Workshop
 
@@ -240,7 +265,7 @@ If you face any challenge or bug running this workshop, please let us know. Your
 # Level 1: Analyze the existing and build a plan
 
 In this level, you will assess the
-[Order Service application](../app/Java%20-%20Spring%20Boot/Order%20Service/README.md)
+[Order Service application](https://github.com/ABBARNABIL/order-service-backend#readme)
 before changing any code. The goal is to establish a trustworthy baseline,
 identify modernization risks and opportunities, define a target state, and
 produce an actionable plan.
@@ -271,7 +296,7 @@ produce an actionable plan.
 
 ## Before you begin
 
-Make sure you completed all the required pre-requisites and installed the required tools. You should have a working environment with your selected GitHub Copilot client. You should also have forked the repository and have access to the code.
+Make sure you completed all the required pre-requisites and installed the required tools. You should have a working environment with your selected GitHub Copilot client. You should also have forked both repositories and have access to the code.
 
 Do not start upgrading dependencies or editing application code yet. Level 1
 is complete when the findings and plan have been reviewed.
@@ -363,27 +388,24 @@ You can view installed plugin skills, MCP servers, and agent commands with:
 ## Step 2: Establish the current baseline
 
 Before asking GitHub Copilot to assess the project, confirm that the existing
-application can be built and tested in its current state. From the Order
-Service project directory
+application can be built and tested in its current state. Run the backend
+checks from your `order-service-backend` repository and the UI checks from your
+`order-service-frontend` repository.
 
 <div data-visible="$$copilot_app$$">
 
-In the GitHub Copilot app, start a new session in your forked lab repository.
+In the GitHub Copilot app, start a new session for `order-service-backend` in
+your `Order Service` Project.
 
-![GitHub Copilot app menu for adding a local folder, GitHub repository, or repository URL](assets/add-repo.png)
 ![Order Service repository with a new session in the GitHub Copilot app sidebar](assets/new-session.png)
 > Create a new session for the baseline checks. Keeping this work in a separate
 > session makes the original build and runtime evidence easier to review later.
 
 Enter `!` alone on an empty prompt to enter shell mode.
 
-```bash
-cd "app/Java - Spring Boot/Order Service"
-```
-
 ![GitHub Copilot app shell mode command prompt](assets/shell-command.png)
-> Shell mode runs commands directly in the repository environment. Change to
-> the Order Service directory, then run `mvn clean test` and `mvn clean package`.
+> Shell mode runs commands directly in the repository environment. From the
+> backend repository root, run `mvn clean test` and `mvn clean package`.
 > Record any failure.
 
 ![GitHub Copilot app terminal showing the baseline Maven commands](assets/terminal-run.png)
@@ -399,7 +421,7 @@ cd "app/Java - Spring Boot/Order Service"
 > The browser response establishes the baseline API contract.
 
 ![GitHub Copilot app terminal running frontend application](assets/terminal-frontend-run.png)
-> Open another terminal, change to the `frontend` directory, and run
+> Open another terminal in your `order-service-frontend` repository and run
 > `npm install` followed by `npm run dev`. Keep the backend running.
 
 ![GitHub Copilot app terminal running frontend application](assets/running-frontend.png)
@@ -411,11 +433,7 @@ cd "app/Java - Spring Boot/Order Service"
 
 <div data-visible="$$copilot_cli$$">
 
-Open another terminal in the repo folder and type:
-
-```bash
-cd "app/Java - Spring Boot/Order Service"
-```
+Open another terminal in your `order-service-backend` repository and type:
 
 ```bash
 mvn clean test
@@ -438,10 +456,11 @@ Confirm that the seeded Order API responds at
 curl http://localhost:8080/api/orders
 ```
 
-In a second terminal, install and start the frontend:
+In a second terminal, install and start the frontend from your
+`order-service-frontend` repository, cloned next to the backend:
 
 ```bash
-cd frontend
+cd ../order-service-frontend
 npm install
 npm run dev
 ```
@@ -459,7 +478,7 @@ part of the baseline.
 
 </div>
 
-Inspect the repository and capture:
+Inspect the repositories and capture:
 
 - modules and their responsibilities;
 - current Java version, build tool, and Spring Boot versions;
@@ -469,7 +488,7 @@ Inspect the repository and capture:
 ## Step 3: Check modernization readiness
 
 The plugin discovers Java projects from a `pom.xml` file. From
-the Order Service project directory, confirm that the build file is present and
+the root of your `order-service-backend` repository, confirm that the build file is present and
 check the required tools:
 
 ```bash
@@ -497,10 +516,10 @@ In the Session, select the `modernize-java-assessment` agent.
 
 <div data-visible="$$copilot_cli$$">
 
-From the root of your forked lab repository, start GitHub Copilot CLI:
+From the root of your `order-service-backend` repository, start GitHub Copilot CLI with access to the frontend repository:
 
 ```bash
-copilot
+copilot --add-dir ../order-service-frontend
 ```
 
 Enter `/model` and enter, and then select the "Auto" model to let copilot choose the most token and performance optimized model.
@@ -1139,7 +1158,7 @@ Review the branch history and working tree before continuing to running your own
 ## Step 5: Verify independently
 
 Agent-reported validation is useful evidence, but it does not replace your own
-acceptance check. From the Order Service directory, run:
+acceptance check. From your `order-service-backend` repository, run:
 
 ```bash
 mvn clean test
@@ -1169,7 +1188,7 @@ Finally, start the frontend and confirm that its order list and create-order
 workflow still work against the modernized API:
 
 ```bash
-cd frontend
+cd ../order-service-frontend
 npm install
 npm run dev
 ```
@@ -1178,7 +1197,7 @@ Compare these results with the Level 1 baseline. Record any behavior change,
 warning, failed test, or plan deviation before moving to the quality and
 security review in Level 4.
 
-Push your changes to the remote repository and open a PR for the modernization branch.
+Push your changes to your `order-service-backend` fork and open a PR for the modernization branch.
 
 ---
 

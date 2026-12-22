@@ -35,8 +35,14 @@ The complete workshop takes approximately **120 minutes** and is suitable for be
 
 - `docs/workshop.md` contains the full workshop instructions.
 - `docs/assets/` contains screenshots and supporting workshop media.
-- `app/Java - Spring Boot/Order Service/` contains the Spring Boot backend, React frontend, and automated tests used throughout the migration.
-- `.devcontainer/` provides a ready-to-use GitHub Codespaces development environment.
+- `.devcontainer/` provides a GitHub Codespaces environment for editing and previewing the workshop.
+
+The sample application used throughout the migration lives in two separate repositories, which you combine in a single GitHub Copilot Project during the workshop:
+
+| Repository | Content |
+| --- | --- |
+| [order-service-backend](https://github.com/ABBARNABIL/order-service-backend) | The Spring Boot Order Service API and its automated tests, the modernization target. |
+| [order-service-frontend](https://github.com/ABBARNABIL/order-service-frontend) | The React (Vite) operations UI that consumes the API. |
 
 ## Prerequisites
 
@@ -47,16 +53,15 @@ The complete workshop takes approximately **120 minutes** and is suitable for be
 - A web browser
 - Optional: Docker and Azure CLI for extended assessment scenarios
 
-The included Codespaces environment already provides the required project tooling.
+The backend repository includes a Codespaces environment that already provides the required project tooling.
 
 ## Get Started
 
-1. Fork this repository to your GitHub account.
-2. Open your fork in GitHub Codespaces or clone it locally.
-3. Launch the [workshop on MOAW](https://aka.ms/agenticdevlab).
-4. Choose the GitHub Copilot App or CLI path and follow the guided steps.
+1. Fork the [order-service-backend](https://github.com/ABBARNABIL/order-service-backend) and [order-service-frontend](https://github.com/ABBARNABIL/order-service-frontend) repositories to your GitHub account.
+2. Launch the [workshop on MOAW](https://aka.ms/agenticdevlab).
+3. Choose the GitHub Copilot App or CLI path and follow the guided steps to open both forks together.
 
-To inspect the sample application directly, see the [Order Service README](app/Java%20-%20Spring%20Boot/Order%20Service/README.md).
+To inspect the sample application directly, see the [backend README](https://github.com/ABBARNABIL/order-service-backend#readme) and the [frontend README](https://github.com/ABBARNABIL/order-service-frontend#readme).
 
 ## Preview the Workshop Locally
 

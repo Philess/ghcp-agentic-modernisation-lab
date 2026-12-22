@@ -2,7 +2,7 @@
   <configuration default="false" name="Order Service Backend" type="Application" factoryName="Application">
     <option name="MAIN_CLASS_NAME" value="com.contoso.demo.orderservice.OrderServiceApplication" />
     <module name="order-service" />
-    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/app/Java - Spring Boot/Order Service" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/backend" />
     <method v="2">
       <option name="Make" enabled="true" />
     </method>

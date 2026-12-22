@@ -219,15 +219,10 @@ I need some tools to run a workshop. Help me install:
 
 ## How to run the code?
 
-Everything is detailed in the bundled
-[Order Service README](../app/Java%20-%20Spring%20Boot/Order%20Service/README.md).
-From the workshop repository root, first change to the application directory:
-
-```bash
-cd "app/Java - Spring Boot/Order Service"
-```
-
-Take a look at it, and be sure to run at least the front-end app before going further, it will be mandatory to complete the tutorial.
+Follow the [backend](../backend/README.md) and [frontend](../frontend/README.md)
+READMEs. Start the backend from `backend/` and the UI from `frontend/`, in
+separate terminals opened at the workshop repository root. Make sure the UI
+can load orders before continuing.
 
 ## Help us improve this Workshop
 
@@ -240,7 +235,7 @@ If you face any challenge or bug running this workshop, please let us know. Your
 # Level 1: Analyze the existing and build a plan
 
 In this level, you will assess the
-[Order Service application](../app/Java%20-%20Spring%20Boot/Order%20Service/README.md)
+[Order Service backend](../backend/README.md)
 before changing any code. The goal is to establish a trustworthy baseline,
 identify modernization risks and opportunities, define a target state, and
 produce an actionable plan.
@@ -363,8 +358,7 @@ You can view installed plugin skills, MCP servers, and agent commands with:
 ## Step 2: Establish the current baseline
 
 Before asking GitHub Copilot to assess the project, confirm that the existing
-application can be built and tested in its current state. From the Order
-Service project directory
+application can be built and tested in its current state.
 
 <div data-visible="$$copilot_app$$">
 
@@ -378,12 +372,12 @@ In the GitHub Copilot app, start a new session in your forked lab repository.
 Enter `!` alone on an empty prompt to enter shell mode.
 
 ```bash
-cd "app/Java - Spring Boot/Order Service"
+cd backend
 ```
 
 ![GitHub Copilot app shell mode command prompt](assets/shell-command.png)
 > Shell mode runs commands directly in the repository environment. Change to
-> the Order Service directory, then run `mvn clean test` and `mvn clean package`.
+> `backend/` from the repository root, then run `mvn clean test` and `mvn clean package`.
 > Record any failure.
 
 ![GitHub Copilot app terminal showing the baseline Maven commands](assets/terminal-run.png)
@@ -399,8 +393,8 @@ cd "app/Java - Spring Boot/Order Service"
 > The browser response establishes the baseline API contract.
 
 ![GitHub Copilot app terminal running frontend application](assets/terminal-frontend-run.png)
-> Open another terminal, change to the `frontend` directory, and run
-> `npm install` followed by `npm run dev`. Keep the backend running.
+> Open another terminal at the repository root, change to `frontend/`, and run
+> `npm ci` followed by `npm run dev`. Keep the backend running.
 
 ![GitHub Copilot app terminal running frontend application](assets/running-frontend.png)
 > Open `http://localhost:5173` (or click on the link in the terminal in codespace) and confirm that the order list loads from the
@@ -414,7 +408,7 @@ cd "app/Java - Spring Boot/Order Service"
 Open another terminal in the repo folder and type:
 
 ```bash
-cd "app/Java - Spring Boot/Order Service"
+cd backend
 ```
 
 ```bash
@@ -438,11 +432,11 @@ Confirm that the seeded Order API responds at
 curl http://localhost:8080/api/orders
 ```
 
-In a second terminal, install and start the frontend:
+In a second terminal at the repository root, install and start the frontend:
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -468,9 +462,8 @@ Inspect the repository and capture:
 
 ## Step 3: Check modernization readiness
 
-The plugin discovers Java projects from a `pom.xml` file. From
-the Order Service project directory, confirm that the build file is present and
-check the required tools:
+The plugin discovers Java projects from a `pom.xml` file. Check for
+`backend/pom.xml` and run the following from the `backend/` directory:
 
 ```bash
 java -version
@@ -514,7 +507,7 @@ preferred model.
 Send the following prompt to the agent:
 
 ```text
-Assess this Java application Order Service for migration to Java 25, upgrading Spring Boot, and remediating security vulnerabilities.
+Assess the Order Service Java application in backend/ for migration to Java 25, upgrading Spring Boot, and remediating security vulnerabilities.
 ```
 
 <div data-visible="$$copilot_app$$">
@@ -1139,7 +1132,7 @@ Review the branch history and working tree before continuing to running your own
 ## Step 5: Verify independently
 
 Agent-reported validation is useful evidence, but it does not replace your own
-acceptance check. From the Order Service directory, run:
+acceptance check. From the `backend/` directory, run:
 
 ```bash
 mvn clean test
@@ -1165,12 +1158,13 @@ In another terminal, verify that the existing API contract still works:
 curl http://localhost:8080/api/orders
 ```
 
-Finally, start the frontend and confirm that its order list and create-order
-workflow still work against the modernized API:
+Finally, open a second terminal at the repository root. Start the frontend and
+confirm that its order list and create-order workflow still work against the
+modernized API:
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 

@@ -36,7 +36,12 @@
   },
 
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
-  "forwardPorts": [],
+  "forwardPorts": [8080, 5173],
+
+  "portsAttributes": {
+    "8080": { "label": "Order Service API", "onAutoForward": "silent" },
+    "5173": { "label": "Order Service UI" }
+  },
 
   // Use 'postCreateCommand' to run commands after the container is created.
   "postCreateCommand": "npm install -g @moaw/cli @github/copilot",

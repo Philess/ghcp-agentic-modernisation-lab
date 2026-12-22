@@ -6,7 +6,7 @@
       "type": "shell",
       "command": "npm install --no-audit --no-fund",
       "options": {
-        "cwd": "${workspaceFolder}/app/Java - Spring Boot/Order Service/frontend"
+        "cwd": "${workspaceFolder}/frontend"
       },
       "problemMatcher": [],
       "presentation": {
@@ -22,7 +22,7 @@
       "dependsOn": "Order Service: Install Frontend Dependencies",
       "dependsOrder": "sequence",
       "options": {
-        "cwd": "${workspaceFolder}/app/Java - Spring Boot/Order Service/frontend"
+        "cwd": "${workspaceFolder}/frontend"
       },
       "isBackground": true,
       "problemMatcher": {

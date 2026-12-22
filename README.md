@@ -35,7 +35,8 @@ The complete workshop takes approximately **120 minutes** and is suitable for be
 
 - `docs/workshop.md` contains the full workshop instructions.
 - `docs/assets/` contains screenshots and supporting workshop media.
-- `app/Java - Spring Boot/Order Service/` contains the Spring Boot backend, React frontend, and automated tests used throughout the migration.
+- [`backend/`](backend/) contains the Spring Boot REST API and Maven tests.
+- [`frontend/`](frontend/) contains the React/Vite workspace and Node.js tests.
 - `.devcontainer/` provides a ready-to-use GitHub Codespaces development environment.
 
 ## Prerequisites
@@ -56,7 +57,16 @@ The included Codespaces environment already provides the required project toolin
 3. Launch the [workshop on MOAW](https://aka.ms/agenticdevlab).
 4. Choose the GitHub Copilot App or CLI path and follow the guided steps.
 
-To inspect the sample application directly, see the [Order Service README](app/Java%20-%20Spring%20Boot/Order%20Service/README.md).
+To run the sample application, follow the [backend](backend/README.md) and [frontend](frontend/README.md) READMEs in separate terminals. The UI at `http://localhost:5173` proxies API requests to `http://localhost:8080` by default.
+
+See [Export the Order Service repositories](docs/repo-split.md) for the history-preserving split procedure once hosting is agreed.
+
+## Debug the Order Service
+
+Open the workshop repository root in your IDE and make sure ports `8080` and `5173` are free before starting a full-stack configuration.
+
+- **VS Code:** Install the recommended Java extensions, then choose **Order Service: Full Stack** in **Run and Debug**. Individual backend and frontend configurations are also available. If Vite stays active after debugging, use **Tasks: Terminate Task** to stop **Order Service: Start Frontend**.
+- **IntelliJ IDEA:** Import `backend/pom.xml`, select a JDK for `order-service`, configure the Node.js interpreter and JavaScript and TypeScript plugin, then run `npm ci` in `frontend/`. Select **Order Service Full Stack** or one of its individual run configurations.
 
 ## Preview the Workshop Locally
 

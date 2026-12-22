@@ -7,7 +7,7 @@
       "request": "launch",
       "mainClass": "com.contoso.demo.orderservice.OrderServiceApplication",
       "projectName": "order-service",
-      "cwd": "${workspaceFolder}/app/Java - Spring Boot/Order Service",
+      "cwd": "${workspaceFolder}/backend",
       "shortenCommandLine": "argfile",
       "console": "integratedTerminal"
     },
@@ -16,7 +16,7 @@
       "name": "Order Service: Frontend",
       "request": "launch",
       "command": "npm run dev -- --host 127.0.0.1 --port 5173 --strictPort",
-      "cwd": "${workspaceFolder}/app/Java - Spring Boot/Order Service/frontend",
+      "cwd": "${workspaceFolder}/frontend",
       "preLaunchTask": "Order Service: Install Frontend Dependencies"
     },
     {
@@ -25,7 +25,7 @@
       "request": "launch",
       "mainClass": "com.contoso.demo.orderservice.OrderServiceApplication",
       "projectName": "order-service",
-      "cwd": "${workspaceFolder}/app/Java - Spring Boot/Order Service",
+      "cwd": "${workspaceFolder}/backend",
       "shortenCommandLine": "argfile",
       "console": "internalConsole",
       "preLaunchTask": "Order Service: Start Frontend"

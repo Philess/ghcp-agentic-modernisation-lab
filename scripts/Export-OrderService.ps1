@@ -43,8 +43,9 @@ if ($Component -eq 'frontend') {
 } else {
     # The legacy Maven directory also contained the frontend and full-stack IDE configs.
     foreach ($path in '.gitignore', 'README.md', 'pom.xml', 'src/') {
-        $paths += @('--path', "$legacy/$path", '--path-rename', "$legacy/${path}:$path")
+        $paths += @('--path', "$legacy/$path")
     }
+    $paths += @('--path-rename', "$legacy/:")
 }
 
 Invoke-Git clone --no-local --single-branch --no-tags -- $source $output

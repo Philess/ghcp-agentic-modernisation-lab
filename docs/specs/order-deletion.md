@@ -72,3 +72,10 @@ One implementation PR per standalone repository. The frontend PR depends on the 
 **Test that must fail before the change:** A frontend test confirms deletion for a pending row, expects a DELETE request, and asserts that a mocked 204 removes the row and updates the metrics; there is no Delete action today.
 
 **Acceptance criterion:** The confirm and refresh, and UI failure checks pass; existing frontend tests still pass.
+
+## Workshop screenshots
+
+1. [Eligible order](../assets/order-deletion-eligible.png): Only the pending row has a Delete action.
+2. [Confirmation](../assets/order-deletion-confirm.png): The dialog names the order and warns that deletion is permanent.
+3. [Successful deletion](../assets/order-deletion-success.png): The row is gone and the summary reflects the remaining orders.
+4. [Deletion refused](../assets/order-deletion-refused.png): The order moved to `PROCESSING` after the dialog opened. The stale list still shows `PENDING`, but the API returns 409 and the UI displays the error without removing the row.

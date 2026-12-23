@@ -2,9 +2,11 @@
 
 | | |
 |---|---|
-| Source | Greenfield sync, 2026-12-23 (Philippe, Nabil, Asmae; decisions relayed in chat) |
+| Source | Greenfield chapter written need (quoted below) |
 | Status | Draft, to be validated |
 | Validated by | Pending workshop team review |
+
+> Users should be able to delete an order before checkout/payment. Add the backend API operation and a delete button in the frontend, without breaking the existing order workflow.
 
 ## Context
 

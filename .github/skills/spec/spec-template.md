@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Source | <meeting, transcript or issue: title, date, participants> |
+| Source | <written need, GitHub issue link, or optional meeting/transcript reference> |
 | Status | Draft, to be validated |
 | Validated by | <name of the human reviewer> |
 
@@ -30,7 +30,7 @@
 | Request | Reason |
 |---|---|
 | <e.g. refunds> | <no payment data in the model> |
-| <e.g. audit history> | <postponed to the next meeting> |
+| <e.g. audit history> | <deferred to a follow-up> |
 
 ## Assumptions
 

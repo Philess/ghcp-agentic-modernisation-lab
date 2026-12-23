@@ -201,11 +201,11 @@ add your two forks to it as GitHub repositories:
 - `<your-account>/order-service-backend`
 - `<your-account>/order-service-frontend`
 
-![GitHub Copilot app menu for adding a local folder, GitHub repository, or repository URL](assets/add-repo.png)
+![alt text](assets/create-project.png)
 
-Open the `Order Service` Project, then create a new chat with `Ctrl+Shift+O`.
+![alt text](assets/add-both-repos.png)
 
-![GitHub Copilot app new chat](assets/ghcp-app-new-chat.png)
+![alt text](assets/project-session.png)
 
 </div>
 
@@ -234,8 +234,7 @@ Open a GitHub Copilot CLI session and enter this prompt:
 
 <div data-visible="$$copilot_app$$">
 
-In the GitHub Copilot app, open a new chat with `Ctrl+Shift+O` and enter this
-prompt:
+In the GitHub Copilot app Project chat enter this prompt:
 
 </div>
 

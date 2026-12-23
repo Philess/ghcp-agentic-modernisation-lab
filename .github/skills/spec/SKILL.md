@@ -1,6 +1,6 @@
 ---
 name: spec
-description: Turns a need expressed in a meeting, transcript, issue or conversation into a one-page Markdown spec, then into ordered tasks ready to hand to coding agents. Use when asked to frame a need, write a spec, prepare or split work for agents, or before any non-trivial change.
+description: Turns a short written need from a prompt or GitHub issue into a one-page Markdown spec, then into ordered tasks ready to hand to coding agents. Use when asked to frame a need, write a spec, prepare or split work for agents, or before any non-trivial change.
 ---
 
 # Spec: from a need to agent tasks
@@ -9,9 +9,9 @@ Ground rule: no code before a written spec. A vague request produces plausible c
 
 ## 1. Get the need from its source
 
-- If the Work IQ connector is available, find the relevant meeting (title, date, participants) and read its transcript. Otherwise, use the file or text you were given. If no source is accessible, say so and ask for it: do not invent anything.
-- Sort what was said into three categories: **decided**, **postponed**, **open question**. Only what is decided goes into scope.
-- Reuse the verification criteria the participants stated themselves ("we'll check by trying to delete a completed order and expecting an error"): they make the best acceptance criteria.
+- Start with the short need the workshop participant wrote in their prompt or GitHub issue. Record the need as written or link to the issue. If the participant points to a meeting instead, a transcript (for example via Work IQ) can also be the source. If no source is accessible, ask for it; do not invent a need.
+- Sort the written requirements into **decided**, **postponed**, and **open questions**. Ask focused clarifying questions where the answer would change the scope or expected behavior. Only confirmed requirements go into scope.
+- Reuse any checks in the need or the participant's answers as acceptance criteria (for example, "Trying to delete a completed order returns an error").
 
 ## 2. Check the need against the code and the data
 

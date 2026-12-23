@@ -11,7 +11,7 @@ Ground rule: no code before a written spec. A vague request produces plausible c
 
 - If the Work IQ connector is available, find the relevant meeting (title, date, participants) and read its transcript. Otherwise, use the file or text you were given. If no source is accessible, say so and ask for it: do not invent anything.
 - Sort what was said into three categories: **decided**, **postponed**, **open question**. Only what is decided goes into scope.
-- Reuse the verification criteria the participants stated themselves ("we'll check by cancelling a completed order and expecting an error"): they make the best acceptance criteria.
+- Reuse the verification criteria the participants stated themselves ("we'll check by trying to delete a completed order and expecting an error"): they make the best acceptance criteria.
 
 ## 2. Check the need against the code and the data
 

@@ -181,7 +181,7 @@ Codespace.
 >
 > ```bash
 > (unset GITHUB_TOKEN; gh auth login &&
->   gh repo clone <your-account>/order-service-frontend ../order-service-frontend)
+>  gh repo clone <your-account>/order-service-frontend ../order-service-frontend)
 > ```
 
 </div>
@@ -223,8 +223,8 @@ launch it, and sign in with the GitHub account that has access to Copilot.
 
 A Project groups several repositories so that Copilot sessions share the
 context of the whole system. Create a new Project named `Order Service`, then
-add your two copies to it as GitHub repositories (`<your-account>` is the
-account or organization that owns them):
+add your two copies to it as GitHub repositories. Replace `<your-account>` with
+the account or organization that owns them:
 
 - `<your-account>/order-service-backend`
 - `<your-account>/order-service-frontend`

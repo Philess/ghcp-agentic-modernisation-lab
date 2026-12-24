@@ -109,7 +109,7 @@ There are different ways to get access to GitHub Copilot:
 
 </div>
 
-## Fork the repositories
+## Create your own copy of the repositories
 
 The sample application is split into two independent repositories, like most real-world systems:
 
@@ -120,9 +120,20 @@ The sample application is split into two independent repositories, like most rea
 
 Working across separate repositories shows how GitHub Copilot keeps the context of a whole system, not only a single codebase.
 
-Start by creating **your own fork** of **both** repositories by clicking on the `Fork` button on the top right of each repository page. It will create a copy of each repository in your own GitHub account and you will be free to make any changes you want.
+Both are [template repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template): you create **your own copy** of each one, without forking it, and you are free to make any changes you want. Follow these steps for **both** repositories:
 
-![fork repo](assets/fork-repo.png)
+1. Sign in to GitHub and open the repository page. The button in the next step only appears when you are signed in.
+2. Select **Use this template** at the top right, then **Create a new repository** (not **Open in a codespace**).
+3. Choose the **Owner**: your account, or an organization where you can create repositories.
+4. Enter the **same repository name** as the original. The rest of the workshop uses these names.
+5. Choose the visibility (any option works), then select **Create repository**.
+
+![Use this template menu with Create a new repository highlighted](assets/use-template.png)
+
+You can also open the form with the name already filled in:
+
+- [Create your copy of order-service-backend](https://github.com/new?template_owner=ABBARNABIL&template_name=order-service-backend&name=order-service-backend)
+- [Create your copy of order-service-frontend](https://github.com/new?template_owner=ABBARNABIL&template_name=order-service-frontend&name=order-service-frontend)
 
 ## Set up your selected GitHub Copilot client
 
@@ -134,11 +145,13 @@ You can run GitHub Copilot CLI in GitHub Codespaces or on your local computer.
 
 The backend repository is already configured to work with [GitHub Codespaces](https://github.com/features/codespaces), you can find the configuration files in its *.devcontainer* folder.
 
-To start programming just start a new codespace **on your fork of `order-service-backend`** and you are ready to go, don't need to install anything.
+To start programming just start a new codespace **on your copy of `order-service-backend`** and you are ready to go, don't need to install anything.
 
 <div class="info" data-title="note">
 
 > Every individual users of GitHub has a free plan to run the codespace to let you try it with a free 120 core-hours per month [See Pricing](https://github.com/settings/billing/summary)
+>
+> If your GitHub account is managed by your company, your copies must belong to an organization that pays for Codespaces. Otherwise, use option 2.
 
 </div>
 
@@ -147,9 +160,9 @@ To start programming just start a new codespace **on your fork of `order-service
 After just a few seconds, you will be redirected to your Codespace environment, a full development environment ready to go in the browser.
 **You can start coding right away**, your environment and dependencies are already installed and configured.
 
-Open a terminal in the Codespace, clone your frontend fork next to the backend
-(replace `<your-account>` with your GitHub account), and launch GitHub Copilot
-CLI with access to both repositories:
+Open a terminal in the Codespace, clone your copy of the frontend next to the
+backend (replace `<your-account>` with the account or organization that owns
+it), and launch GitHub Copilot CLI with access to both repositories:
 
 ```bash
 gh repo clone <your-account>/order-service-frontend ../order-service-frontend
@@ -159,11 +172,25 @@ copilot --add-dir ../order-service-frontend
 Your GitHub account and Copilot license are available automatically in the
 Codespace.
 
+<div class="info" data-title="note">
+
+> By default, a codespace can only read public repositories and the repository
+> it was started from. If your copy of the frontend is private or internal,
+> replace the first command with this one. It signs you in to GitHub before
+> cloning (keep the suggested answers):
+>
+> ```bash
+> (unset GITHUB_TOKEN; gh auth login &&
+>   gh repo clone <your-account>/order-service-frontend ../order-service-frontend)
+> ```
+
+</div>
+
 **Option 2: Use GitHub Copilot CLI locally**
 
 Install [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
 
-Clone both forks side by side. Start from each repo on GitHub.com and select Code => Local => copy URL to clipboard
+Clone both copies side by side. Start from each copy on GitHub.com and select Code => Local => copy URL to clipboard
 ![copy repo path to clipboard](assets/cli-copy-repo-url.png)
 
 Then open a new terminal in a working folder and type:
@@ -196,7 +223,8 @@ launch it, and sign in with the GitHub account that has access to Copilot.
 
 A Project groups several repositories so that Copilot sessions share the
 context of the whole system. Create a new Project named `Order Service`, then
-add your two forks to it as GitHub repositories:
+add your two copies to it as GitHub repositories (`<your-account>` is the
+account or organization that owns them):
 
 - `<your-account>/order-service-backend`
 - `<your-account>/order-service-frontend`
@@ -295,7 +323,7 @@ produce an actionable plan.
 
 ## Before you begin
 
-Make sure you completed all the required pre-requisites and installed the required tools. You should have a working environment with your selected GitHub Copilot client. You should also have forked both repositories and have access to the code.
+Make sure you completed all the required pre-requisites and installed the required tools. You should have a working environment with your selected GitHub Copilot client. You should also have your own copy of both repositories and access to the code.
 
 Do not start upgrading dependencies or editing application code yet. Level 1
 is complete when the findings and plan have been reviewed.
@@ -1196,7 +1224,7 @@ Compare these results with the Level 1 baseline. Record any behavior change,
 warning, failed test, or plan deviation before moving to the quality and
 security review in Level 4.
 
-Push your changes to your `order-service-backend` fork and open a PR for the modernization branch.
+Push your changes to your copy of `order-service-backend` and open a PR for the modernization branch.
 
 ---
 

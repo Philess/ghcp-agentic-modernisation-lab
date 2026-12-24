@@ -57,9 +57,9 @@ The backend repository includes a Codespaces environment that already provides t
 
 ## Get Started
 
-1. Fork the [order-service-backend](https://github.com/ABBARNABIL/order-service-backend) and [order-service-frontend](https://github.com/ABBARNABIL/order-service-frontend) repositories to your GitHub account.
+1. Create your own copy of the [order-service-backend](https://github.com/ABBARNABIL/order-service-backend) and [order-service-frontend](https://github.com/ABBARNABIL/order-service-frontend) template repositories: on each page, select **Use this template**, then **Create a new repository**.
 2. Launch the [workshop on MOAW](https://aka.ms/agenticdevlab).
-3. Choose the GitHub Copilot App or CLI path and follow the guided steps to open both forks together.
+3. Choose the GitHub Copilot App or CLI path and follow the guided steps to open both copies together.
 
 To inspect the sample application directly, see the [backend README](https://github.com/ABBARNABIL/order-service-backend#readme) and the [frontend README](https://github.com/ABBARNABIL/order-service-frontend#readme).
 

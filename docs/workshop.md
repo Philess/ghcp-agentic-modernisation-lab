@@ -533,11 +533,15 @@ that will be needed in later levels.
 
 <div data-visible="$$copilot_app$$">
 
-Start by selecting the "Auto" model to let copilot choose the most token and performance optimized model for the coming task.
+In the session's model picker, select **Copilot Fusion**. 
 
-In the Session, select the `modernize-java-assessment` agent.
-![Default agent selector in a new GitHub Copilot app session](assets/agent-select.png)
-![Agent selector with modernize-java-assessment selected](assets/java-assessment-agent.png)
+<div class="info" data-title="What is Copilot Fusion?">
+
+> [Learn more about Copilot Fusion in GitHub Docs](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/models/copilot-fusion).
+
+</div>
+
+![Copilot Fusion selected in the model picker](assets/fusion-selection.png)
 
 </div>
 
@@ -557,7 +561,7 @@ preferred model.
 
 </div>
 
-Send the following prompt to the agent:
+Send the following prompt to the Project chat:
 
 ```text
 Assess this Java application Order Service for migration to Java 25, upgrading Spring Boot, and remediating security vulnerabilities.

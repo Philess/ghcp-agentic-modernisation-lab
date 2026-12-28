@@ -576,24 +576,50 @@ index, and checked-out branch. This gives Copilot an isolated workspace in
 which to analyze the application without changing the files in your main
 working directory, and it allows multiple agent sessions to work in parallel.
 
-The assessment agent delegates the detailed analysis to a specialized subagent,
-which starts as a background task. The **Background** indicator shows that the
-subagent is still running and can be opened to monitor its progress. Wait for
-the background task to finish and return its evidence-based findings before
-reviewing the generated assessment report.
+**[Tracking and steering work](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects#tracking-and-steering-work)**
 
-![Assessment session showing the created worktree and a running background task](assets/assessment-sub-agent.png)
+![Order Service assessment session in the GitHub Copilot app](assets/project-session-assessment.png)
 
-![Completed assessment session beside the evidence-based Order Service assessment summary](assets/assessment-sub-agent-session.png)
+> In the `Order Service` Project, select **Overview** at the top of the right-hand panel.
+> Under **Working**, the **Java 25 migration assessment** shows its current step:
+> **1/5 · Running AppCAT assessment**.
 
-![Assessment artifact confirmation showing the path to assessment.md](assets/assessment-report.png)
+**Overview** groups work by status. Check **Needs input** first so you can respond to any requests.
 
-<div class="info" data-title="note">
+- **Needs input:** Decisions, reviews, or permission requests waiting for you.
+- **Open:** Work with an open pull request, including the session status, pull request link, and lines added and deleted.
+- **Working:** Sessions currently running.
+- **Done:** Completed work you can revisit.
 
-> Depending on the assessment workflow, the agent can generate either an
-> `assessment.md` Markdown report or a structured `report.json` artifact.
+Select **Java 25 migration assessment** to inspect the backend session.
 
-</div>
+![Java 25 migration assessment open beside the Project chat, with Worktree ready highlighted](assets/assessment-session-overview.png)
+
+> **Worktree ready** confirms that Copilot has prepared an isolated checkout.
+> In **Chat**, review the instructions sent from the Project. Use **Changes** to
+> check that Copilot has not modified application code during the assessment.
+
+To refine the assessment without starting a new session, use **Steer this session**
+in the right-hand panel. For example:
+
+Select **Background** at the bottom of the session to see which tasks are still running.
+
+![Subagent activity for the Order Service assessment](assets/assessment-sub-agents.png)
+
+> In this run, the assessment agent launched seven subagents in parallel. One
+> checked dependencies for known vulnerabilities (CVEs). The other six checked
+> the code for common weaknesses (CWEs). The highlighted rows show how long
+> each subagent worked. Wait for the main session to finish validating the
+> results before reviewing the report.
+
+**[Sharing context and reviewing artifacts](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects#sharing-context-and-reviewing-artifacts)**
+
+Return to **Overview** and select **Library** at the top of the right-hand panel.
+you will find artifacts GitHub Copilot generated for the Project.
+
+![Library tab highlighted above four Order Service artifacts grouped under Today](assets/assessment-library.png)
+
+> Open **Order Service Java 25 migration assessment**.
 
 </div>
 
@@ -610,7 +636,7 @@ You will be prompted to allow Copilot to run some commands along the way.
 
 Assessment agent first identifies the application structure and technology stack. It locates the relevant source directories, build files, dependency manifests, tests, configuration, deployment files, and existing modernization artifacts.
 
-After the assessment is complete, the agent generates an assessment artifact that includes a summary of the findings and recommendations. Depending on the workflow, this can be a Markdown report (`assessment.md`) or a structured JSON report (`report.json`).
+After the assessment is complete, the agent generates an assessment artifact that includes a summary of the findings and recommendations. Depending on the workflow, this can be a Markdown report (`assessment.md`)
 
 <div data-visible="$$copilot_cli$$">
 
@@ -626,7 +652,8 @@ You can **ctrl+click** on the report path to open it.
 Take time to review the content.
 </div>
 
-![Assessment report showing the current state and modernization targets](assets/assessment-md.png)
+![Assessment report showing the current state and modernization targets](assets/assessment-artifact-report.png)
+
 > The opening inventory compares the current Java 8 and Spring Boot 2.7 stack with the Java 25 and Spring Boot 3.5 targets. It also surfaces end-of-life components and vulnerable dependencies that require attention.
 
 ![Assessment report showing the current state and modernization targets](assets/assessment-blockers-md.png)
@@ -639,37 +666,28 @@ Take time to review the content.
 > The recommended sequence isolates risk into testable stages: remediate CVEs first, move to Java 17, complete the Spring Boot and Jakarta migration, and then advance to Java 25. Running the full test suite after each stage makes failures easier to identify and resolve.
 
 
-
 ## Step 5: Validate and refine the findings
 
 Compare each material finding in the assessment artifact with the baseline
 evidence. Correct unsupported assumptions, add missed dependencies and
 constraints, and record which recommendations you accept, reject, or defer
-before planning. If the assessment is in `report.json`, also confirm that the
-JSON is valid and that the accepted findings, evidence, risks, and
-recommendations are present before using it as the planning handoff.
+before planning.
 
 ## Step 6: Build the modernization plan
 
 Now that the assessment is complete and validated, you can generate a modernization plan. The plan organizes the recommended tasks into a prioritized sequence of executable steps, including validation criteria for each task.
 
-It's time to start fresh with a new Copilot session !
-
 ### Why start a new session?
 
 The first session has completed its assessment role and externalized the information needed for planning into a repository artifact:
 
-- The assessment artifact (`./assessment/assessment.md` or `./assessment/report.json`) contains the validated findings, supporting evidence, risks, and recommendations.
+- The assessment artifact (`assessment.md`) contains the validated findings, supporting evidence, risks, and recommendations.
 
-This artifact provides a durable handoff between the assessment and planning phases, so the planning agent does not need the assessment conversation itself. That conversation may contain source-code scans, command output, subagent messages, intermediate conclusions, and repeated findings. Continuing in the same session makes that history compete with the plan for space in the model's context window and can cause Copilot to process more tokens on every turn.
-
-Starting a new session gives the planner a clean context. Copilot only needs to load the final assessment artifact, the planning prompt, and any relevant project files. This reduces unnecessary token usage, leaves more context capacity for producing a detailed plan, and prevents superseded assessment discussions from distracting the planner from the validated findings.
-
-> **Important:** Before requesting the handoff, make sure the completed assessment artifact (`assessment.md` or `report.json`) is saved and available on the branch or worktree that the new session will use. The artifact carries the work forward; the previous chat history does not.
+This artifact provides a durable handoff between the assessment and planning phases.
 
 <div data-visible="$$copilot_app$$">
 
-You do not need to create the session or change its mode manually. From the completed assessment session, copy and send the following prompt:
+You do not need to create the session or change its mode manually. From the Project completed assessment session, copy and send the following prompt:
 
 <div class="info" data-title="tip">
 
@@ -681,14 +699,14 @@ You do not need to create the session or change its mode manually. From the comp
 </div>
 
 ```text
-First persist and commit the completed assessment artifact at @./assessment/assessment.md so it is available to and can be read by the planning session. After that, create a new session for this repository in Plan mode, using Auto mode for model selection. In the new session, use the committed assessment artifact as the source of truth to create a prioritized, executable modernization plan for the Order Service. Preserve the validated target state and accepted recommendations recorded in this artifact. Include dependencies, risk, scope, and validation criteria for every task. Keep this assessment session unchanged and perform all planning in the new session.
+Use the assessment artifact as the source of truth to create a prioritized, executable modernization plan for the Order Service. Preserve the validated target state and accepted recommendations recorded in this artifact. Include dependencies, risk, scope, and validation criteria for every task. Keep this assessment session unchanged and perform all planning in the new session.
 ```
 
 > **Note:** The prompt requests **Auto** mode for model selection, but you can instead select a reasoning model for planning the modernization.
 
-![Assessment session creating an isolated planning session](assets/start-new-session.png)
+![Assessment session creating an isolated planning session](assets/start-new-plan-session.png)
 
-> Copilot confirms that it created a separate planning session grounded in the assessment artifact. The assessment session remains unchanged and only coordinates the handoff.
+> GitHub Copilot confirms that it created a separate planning session grounded in the assessment artifact. The assessment session remains unchanged and only coordinates the handoff.
 
 ![New planning session running in Plan mode with the planning coordinator](assets/plan-new-session.png)
 

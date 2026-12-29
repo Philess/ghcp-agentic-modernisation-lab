@@ -1221,9 +1221,7 @@ branch below it, so reviewers only see the changes for that layer:
 
 ### 3. Ask Copilot to create the stack
 
-Open Copilot Chat in **Agent** mode from `order-service-backend` so Copilot can
-inspect the modernization changes and run `gh stack` commands in the repository.
-Paste this prompt:
+Enter this prompt in the GitHub Copilot Project session:
 
 ```text
 Use the GitHub CLI gh-stack extension to split the completed modernization

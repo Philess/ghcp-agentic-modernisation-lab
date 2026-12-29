@@ -60,13 +60,13 @@ instructions for your selected path.
 
 <div data-hidden="$$copilot_cli$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="vertical-align: middle; margin-right: 6px;">Use GitHub Copilot CLI </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot CLI </button>
 
 </div>
 
 <div data-hidden="$$copilot_app$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="vertical-align: middle; margin-right: 6px;">Use GitHub Copilot App </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot App </button>
 
 </div>
 
@@ -311,13 +311,13 @@ produce an actionable plan.
 
 <div data-hidden="$$copilot_cli$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="vertical-align: middle; margin-right: 6px;">Use GitHub Copilot CLI </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot CLI </button>
 
 </div>
 
 <div data-hidden="$$copilot_app$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="vertical-align: middle; margin-right: 6px;">Use GitHub Copilot App </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot App </button>
 
 </div>
 
@@ -768,13 +768,13 @@ changed. On codespace, if you don't  see the files in the file explorer, hit the
 
 <div data-hidden="$$copilot_cli$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="vertical-align: middle; margin-right: 6px;">Use GitHub Copilot CLI </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot CLI </button>
 
 </div>
 
 <div data-hidden="$$copilot_app$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="vertical-align: middle; margin-right: 6px;">Use GitHub Copilot App </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot App </button>
 
 </div>
 
@@ -977,13 +977,13 @@ Guardrails are essential to improve the quality and reliability with AI-driven d
 
 <div data-hidden="$$copilot_cli$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="vertical-align: middle; margin-right: 6px;">Use GitHub Copilot CLI </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot CLI </button>
 
 </div>
 
 <div data-hidden="$$copilot_app$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="vertical-align: middle; margin-right: 6px;">Use GitHub Copilot App </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot App </button>
 
 </div>
 
@@ -1297,13 +1297,13 @@ Review each comment and decide whether to apply, discuss, or dismiss it. Copilot
 
 <div data-hidden="$$copilot_cli$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="vertical-align: middle; margin-right: 6px;">Use GitHub Copilot CLI </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot CLI </button>
 
 </div>
 
 <div data-hidden="$$copilot_app$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="vertical-align: middle; margin-right: 6px;">Use GitHub Copilot App </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot App </button>
 
 </div>
 

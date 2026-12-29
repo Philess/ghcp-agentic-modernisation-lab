@@ -416,41 +416,31 @@ You can view installed plugin skills, MCP servers, and agent commands with:
 ## Step 2: Establish the current baseline
 
 Before asking GitHub Copilot to assess the project, confirm that the existing
-application can be built and tested in its current state. Run the backend
-checks from your `order-service-backend` repository and the UI checks from your
-`order-service-frontend` repository.
+application can be built and tested in its current state. Let's run the backend and frontend app to establish a baseline.
 
 <div data-visible="$$copilot_app$$">
 
-In the GitHub Copilot app, start a new session for `order-service-backend` in
-your `Order Service` Project.
+In the GitHub Copilot app Project Chat, enter this prompt:
 
-![Order Service repository with a new session in the GitHub Copilot app sidebar](assets/new-session.png)
-> Create a new session for the baseline checks. Keeping this work in a separate
-> session makes the original build and runtime evidence easier to review later.
+```
+Run Order service Backend and Frontend
+```
 
-Enter `!` alone on an empty prompt to enter shell mode.
+![GitHub Copilot app baseline session](assets/baseline-session.png)
 
-![GitHub Copilot app shell mode command prompt](assets/shell-command.png)
-> Shell mode runs commands directly in the repository environment. From the
-> backend repository root, run `mvn clean test` and `mvn clean package`.
-> Record any failure.
+GitHub Copilot establishes a baseline by checking that the application runs
+before you make any changes. It runs the tests, starts the backend with
+`mvn -B spring-boot:run`, and loads the `runtime-validation` skill to verify
+that the running application responds as expected.
 
-![GitHub Copilot app terminal showing the baseline Maven commands](assets/terminal-run.png)
-> After the tests and package build complete, run `mvn spring-boot:run` to start
-> the backend. Leave this terminal running for the API and frontend checks.
-> Open the built-in interactive browser canvas to view the API response.
+![Run backend session](assets/run-backend-session.png)
 
-![GitHub Copilot app terminal running Spring Boot application](assets/spring-boot-run.png)
+![GitHub Copilot running Spring Boot application](assets/spring-boot-run.png)
 > Confirm that Spring Boot starts without errors and note any warnings. Open
 > `http://localhost:8080/api/orders` to verify that the seeded API responds.
 
 ![GitHub Copilot app browser view](assets/github-app-browser.png)
 > The browser response establishes the baseline API contract.
-
-![GitHub Copilot app terminal running frontend application](assets/terminal-frontend-run.png)
-> Open another terminal in your `order-service-frontend` repository and run
-> `npm install` followed by `npm run dev`. Keep the backend running.
 
 ![GitHub Copilot app terminal running frontend application](assets/running-frontend.png)
 > Open `http://localhost:5173` (or click on the link in the terminal in codespace) and confirm that the order list loads from the

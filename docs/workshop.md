@@ -135,7 +135,7 @@ You can also open the form with the name already filled in:
 - [Create your copy of order-service-backend](https://github.com/new?template_owner=ABBARNABIL&template_name=order-service-backend&name=order-service-backend)
 - [Create your copy of order-service-frontend](https://github.com/new?template_owner=ABBARNABIL&template_name=order-service-frontend&name=order-service-frontend)
 
-## Set up your selected GitHub Copilot client
+## Set up your GitHub Copilot client to work on the project
 
 <div data-visible="$$copilot_cli$$">
 
@@ -221,19 +221,20 @@ launch it, and sign in with the GitHub account that has access to Copilot.
 
 **Create a Copilot Project for the Order Service**
 
-A Project groups several repositories so that Copilot sessions share the
-context of the whole system. Create a new Project named `Order Service`, then
-add your two copies to it as GitHub repositories. Replace `<your-account>` with
-the account or organization that owns them:
+
+We will use the Projects feature from GitHub Copilot that is really powerfull to run multiple agents and automations in a common context.
+Project groups several repositories, a common memory and documents library so that Copilot sessions share the context of the whole system. 
+
+Create a new Project named `Order Service`, thenadd your two copies to it as GitHub repositories. Replace `<your-account>` with the account or organization that owns them:
 
 - `<your-account>/order-service-backend`
 - `<your-account>/order-service-frontend`
 
-![alt text](assets/create-project.png)
+![create project on copilot app](assets/create-project-copilot-app.png)
 
-![alt text](assets/add-both-repos.png)
+![add repos to project](assets/add-both-repos.png)
 
-![alt text](assets/project-session.png)
+![project ready to start a new session](assets/project-session.png)
 
 </div>
 

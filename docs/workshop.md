@@ -581,8 +581,7 @@ working directory, and it allows multiple agent sessions to work in parallel.
 ![Order Service assessment session in the GitHub Copilot app](assets/project-session-assessment.png)
 
 > In the `Order Service` Project, select **Overview** at the top of the right-hand panel.
-> Under **Working**, the **Java 25 migration assessment** shows its current step:
-> **1/5 · Running AppCAT assessment**.
+> Under **Working**, the **Java 25 migration assessment** shows its current step
 
 **Overview** groups work by status. Check **Needs input** first so you can respond to any requests.
 
@@ -599,18 +598,13 @@ Select **Java 25 migration assessment** to inspect the backend session.
 > In **Chat**, review the instructions sent from the Project. Use **Changes** to
 > check that Copilot has not modified application code during the assessment.
 
-To refine the assessment without starting a new session, use **Steer this session**
-in the right-hand panel. For example:
-
 Select **Background** at the bottom of the session to see which tasks are still running.
 
 ![Subagent activity for the Order Service assessment](assets/assessment-sub-agents.png)
 
 > In this run, the assessment agent launched seven subagents in parallel. One
 > checked dependencies for known vulnerabilities (CVEs). The other six checked
-> the code for common weaknesses (CWEs). The highlighted rows show how long
-> each subagent worked. Wait for the main session to finish validating the
-> results before reviewing the report.
+> the code for common weaknesses (CWEs). Wait for the main session to finish validating the results before reviewing the report.
 
 **[Sharing context and reviewing artifacts](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects#sharing-context-and-reviewing-artifacts)**
 
@@ -677,8 +671,6 @@ before planning.
 
 Now that the assessment is complete and validated, you can generate a modernization plan. The plan organizes the recommended tasks into a prioritized sequence of executable steps, including validation criteria for each task.
 
-### Why start a new session?
-
 The first session has completed its assessment role and externalized the information needed for planning into a repository artifact:
 
 - The assessment artifact (`assessment.md`) contains the validated findings, supporting evidence, risks, and recommendations.
@@ -689,20 +681,10 @@ This artifact provides a durable handoff between the assessment and planning pha
 
 You do not need to create the session or change its mode manually. From the Project completed assessment session, copy and send the following prompt:
 
-<div class="info" data-title="tip">
-
-> By typing @, you will have a filepicker to help you provide the exact path.
->
-> If your workflow produced the JSON artifact instead, replace
-> `@./assessment/assessment.md` in the prompt with `@./assessment/report.json`.
-
-</div>
 
 ```text
 Use the assessment artifact as the source of truth to create a prioritized, executable modernization plan for the Order Service. Preserve the validated target state and accepted recommendations recorded in this artifact. Include dependencies, risk, scope, and validation criteria for every task. Keep this assessment session unchanged and perform all planning in the new session.
 ```
-
-> **Note:** The prompt requests **Auto** mode for model selection, but you can instead select a reasoning model for planning the modernization.
 
 ![Assessment session creating an isolated planning session](assets/start-new-plan-session.png)
 
@@ -716,25 +698,15 @@ Use the assessment artifact as the source of truth to create a prioritized, exec
 
 > Copilot first presents a concise plan summary for review. It preserves the validated security-first sequence, orders the migration tasks by dependency, identifies the files it will generate, and waits for approval.
 
-![Full modernization plan showing the target state and executable tasks](assets/plan-details.png)
+> Inspect the complete proposal. Verify the problem statement, target Java and Spring Boot versions, task priorities, exact scope, and task ordering against the validated assessment.
 
-> Select **View full plan** to inspect the complete proposal. Verify the problem statement, target Java and Spring Boot versions, task priorities, exact scope, and task ordering against the validated assessment.
-
-![Modernization plan dependency gates and persistent artifact outputs](assets/plan-details-tasks.png)
-
-> The final sections define release gates between the security, Spring Boot, Java 21, and Java 25 stages. They also identify the persistent `plan.md` and `tasks.json` outputs and confirm that the assessment artifact remains read-only.
-
-![Plan approval gate with implementation and revision options](assets/approve-for-implementation.png)
-
-> The completed plan pauses at an explicit approval gate. Review the full plan before selecting **Approve and implement with autopilot**; alternatively, exit Plan mode to continue manually or request changes when the scope, sequencing, or validation criteria need refinement.
+> The completed plan pauses at an explicit approval gate. Review the full plan before selecting **Approve and implement this plan**; alternatively, exit Plan mode to continue manually or request changes when the scope, sequencing, or validation criteria need refinement.
 
 ![Generated modernization tasks JSON showing task metadata and dependencies](assets/plan-tasks.png)
 
 > After approval, Copilot persists the executable task graph in `tasks.json`. Each task records its type, exact requirements, dependencies, and measurable success criteria, enabling the implementation agents to execute work in the intended order and verify every result.
 
 ![Planning session confirming that plan.md and tasks.json were validated and saved](assets/approved-plan.png)
-
-> After approval, Copilot validates and saves the two planning artifacts, `plan.md` and `tasks.json`, under `.github/modernize/<plan-name>/`. No modernization tasks are executed at this stage.
 
 </div>
 
@@ -769,12 +741,6 @@ and validation gates match the assessment.
 To open it in edit mode and make manual changes just do `ctrl+y` and you'll be able to apply some changes.
 
 </div>
-
-When the plan is ready, enter:
-
-```text
-Persist the approved modernization plan as plan.md and tasks.json under .github/modernize/<plan-name>/. Validate both artifacts and stop without executing any modernization task.
-```
 
 <div data-visible="$$copilot_cli$$">
 
@@ -1045,9 +1011,7 @@ all worker agents contribute to that branch.
 
 ## Understand the multi-agent workflow
 
-Only the `modernize` agent is user-invocable. Do not select an execution
-coordinator or worker directly. The orchestrator loads the existing plan and
-delegates its tasks through the following hierarchy:
+The orchestrator loads the existing plan and delegates its tasks through the following hierarchy:
 
 ![Modernization agent hierarchy from orchestrator and coordinators to specialized workers and build validation](assets/agents-flowchart.png)
 
@@ -1058,20 +1022,20 @@ The execution coordinator groups related Java and Spring Boot upgrades into a si
 Model choice affects reasoning quality, tool use, speed, and AI credits consumption.
 
 Choose a specific model for the implementation session, or leave the model set
-to **Auto** and let GitHub Copilot select one. Record the selected model so you can compare execution time, tool calls, and results with
+to **Copilot Fusion** and let GitHub Copilot select one. Record the selected model so you can compare execution time, tool calls, and results with
 another run after the workshop.
 
 <div data-visible="$$copilot_app$$">
 
 Use the model picker in the GitHub Copilot app to select a model for the new
-implementation session, or leave it set to **Auto**.
+implementation session, or leave it set to **Copilot Fusion**.
 
 </div>
 
 <div data-visible="$$copilot_cli$$">
 
 Enter `/model` in GitHub Copilot CLI and select a model for the implementation
-session, or leave the model set to **Auto**.
+session, or leave the model set to **Copilot Fusion**.
 
 </div>
 
@@ -1079,16 +1043,14 @@ session, or leave the model set to **Auto**.
 
 <div data-visible="$$copilot_app$$">
 
-Remain in the completed planning session after approving the plan. From that same session, send the following handoff prompt:
+Remain in the completed Project session after approving the plan. From that same session, send the following handoff prompt:
 
 ```text
-Start a new session with the modernize agent in Autopilot mode using Auto model. In that new session, execute the approved modernization plan for the Order Service from @plan.md. Use @tasks.json as the source of truth, enforce the rulebook, and respect every dependency and validation gate.
+Execute the approved modernization plan, enforce the rulebook, and respect every dependency and validation gate.
 ```
 ![Planning session creating a separate Autopilot implementation session from the approved plan](assets/start-implementation.png)
 
-Copilot creates a separate implementation session and worktree while leaving the approved planning session unchanged. Open the new session from the repository session list, then verify that it uses the `modernize` agent, runs in **Autopilot** mode, and references the approved `plan.md` and `tasks.json` before implementation begins.
-
-![Modernize Autopilot session delegating the approved plan to the execution coordinator](assets/execute-session.png)
+Copilot creates a separate implementation session and worktree while leaving the approved planning session unchanged. Open the new session from the Project Overview session list, then verify that it runs in **Autopilot** mode, and references the approved `plan.md` and `tasks.json` before implementation begins.
 
 </div>
 
@@ -1117,8 +1079,6 @@ Let the orchestration finish before editing files in the implementation worktree
 </div>
 
 <div data-visible="$$copilot_app$$">
-
-The session delegates implementation tasks to background subagents. Open the **Background** view to inspect which specialized agent owns each task and to follow its progress.
 
 ![Implementation session with the execution coordinator running in the Background activity panel](assets/execution-background-session.png)
 
@@ -1174,7 +1134,7 @@ Autopilot removes repetitive approval prompts; it does not remove quality gates.
 
 ## Step 4: Review the execution result
 
-When all workers return, inspect the final execution summary generated as well as the detailed Markdown migration report generated (`my-migration-report.md`).
+When all workers return, inspect the final execution summary log generated.
 
 It should state most information relevant to the modernization process:
 
@@ -1246,7 +1206,36 @@ Compare these results with the Level 1 baseline. Record any behavior change,
 warning, failed test, or plan deviation before moving to the quality and
 security review in Level 4.
 
-Push your changes to your copy of `order-service-backend` and open a PR for the modernization branch.
+## Ship the modernization as Stacked PRs
+
+The modernization touched many files: build configuration, framework APIs,
+application code, tests, and documentation. Agents let teams produce more code,
+faster, but reviewers still have to understand and approve it. The bottleneck
+shifts from **writing code** to **reviewing code**, and one very large PR makes
+that worse.
+
+**[Stacked pull requests](https://github.github.com/gh-stack/)** address this by
+splitting a large change into an ordered chain of small PRs. Each PR targets the
+branch below it, so reviewers only see the changes for that layer:
+
+
+### 3. Ask Copilot to create the stack
+
+Open Copilot Chat in **Agent** mode from `order-service-backend` so Copilot can
+inspect the modernization changes and run `gh stack` commands in the repository.
+Paste this prompt:
+
+```text
+Use the GitHub CLI gh-stack extension to split the completed modernization
+into a stack of pull requests. Group related changes into layers and put
+prerequisites first. Show me the proposed layers and base branches for
+approval before pushing branches or opening pull requests.
+```
+
+Once the order looks right, ask Copilot to proceed. Open the PRs on GitHub and
+check that each base branch and diff matches the plan.
+
+![Stacked pull requests created with gh-stack](assets/gh-stack-prs.png)
 
 ---
 
@@ -1324,13 +1313,11 @@ The last step of your job is to be able to present your work to your team or sta
 
 GitHub Copilot maintain a local history of your sessions and it's very easy for you to request a summary or generate a presentation based on your work history.
 
-Open a new Copilot session and select a medium model like `GPT-5.6 Luna` for example and type the following prompt:
+In the GitHub Copilot Project session, type the following prompt:
 
 ```bash
-Generate a markdown report listing all operations done in all copilot session on this folder for the past 24 hours, detailing which model has been used and how many AI Credit where consumed and many other details
+Generate a markdown report listing all operations done in this GitHub copilot Project session, detailing which model has been used and how many AI Credit where consumed and many other details
 ```
-
-![Session Report generated CLI](assets/cli-session-report-generated.png)
 
 Open the report file in preview mode to review the generated content.
 
@@ -1349,32 +1336,27 @@ First, you will need to add the `anthropic/skills` marketplace and install the `
 /plugin install document-skills@anthropic-agent-skills
 ```
 
+This plugin adds capabilities to generate documents such as Excel, Word, PowerPoint, and PDF.
+
 </div>
 
 <div data-visible="$$copilot_app$$">
 
-First, add the `anthropics/skills` marketplace and install the `document-skills` plugin:
+We will use the canvas to create and edit our PowerPoint presentation interactively.
+A canvas is an interface in the GitHub Copilot app where developers and agents can collaborate in real time.
 
-Select **Customize** in the left sidebar to open the app's customization settings.
+The agent can update the canvas as it works, and you can interact with that same workspace through clicks, edits, and other actions. Your interactions can be sent back to the agents or processed locally by the canvas.
 
-![GitHub Copilot app sidebar with Customize highlighted](assets/github-app-customize.png)
+The GitHub Copilot app has built-in support for creating and editing Office files, including a PowerPoint canvas. There is no plugin or custom skill to install: describe the presentation you want, review it in the canvas, then ask Copilot for any changes in the same session.
 
-Open the **Plugins** tab. Under **Available**, select the gear icon next to the marketplace filter to open **Manage marketplaces**. Enter `anthropics/skills` in the **Source** field and select **Add**. If **anthropic-agent-skills** is already listed, you can skip adding it again.
-
-![GitHub Copilot app Manage marketplaces dialog for adding a plugin source](assets/manage-marketplace.png)
-
-Close the dialog and search for `document-skills` in the **Plugins** tab. Select **Install** for the plugin from **anthropic-agent-skills**, then confirm that it appears under **Installed** with its toggle enabled, as shown below.
-
-![GitHub Copilot app Plugins view with document-skills installed and enabled](assets/document-skills.png)
+To learn more, see [Creating and editing Office files in the GitHub Copilot app](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-office-files#about-office-files-in-the-github-copilot-app).
 
 </div>
 
-This plugin add capabilities to generate documents such as Excel, Word, PowerPoint, and PDF.
-
-Now switch to `autopilot` mode and ask to copilot to generate the PPT for you:
+In the Project session, ask GitHub Copilot to generate the PPT for you:
 
 ```bash
-Using the files in @.github/modernize and the sessions report, and using document-skills anthropics/skills plugin create a 4 slides PowerPoint presentation including the highlight of this migration, with all the technical and business impacts, add details on how we ensure quality and finish with a dashboard style final slide focused on the AI usage and cost for this migration. Use Playwright for adding screen capture. Make it modern and visually appealing.
+Create a 4 slides PowerPoint presentation including the highlight of this migration, with all the technical and business impacts, add details on how we ensure quality and finish with a dashboard style final slide focused on the AI usage and cost for this migration. Use Playwright for adding screen capture. Make it modern and visually appealing.
 ```
 
 Once finished open and review the document and you are ready to go!

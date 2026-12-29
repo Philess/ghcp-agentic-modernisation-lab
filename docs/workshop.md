@@ -120,7 +120,11 @@ The sample application is split into two independent repositories, like most rea
 
 Working across separate repositories shows how GitHub Copilot keeps the context of a whole system, not only a single codebase.
 
-Both are [template repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template): you create **your own copy** of each one, without forking it, and you are free to make any changes you want. Follow these steps for **both** repositories:
+Both are [template repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template): you create **your own copy** of each one, without forking it, and you are free to make any changes you want.
+
+**Using an enterprise account on GHE.com?** That account cannot use the GitHub.com template flow below. If your enterprise permits importing this public sample, create empty private or internal repositories named `order-service-backend` and `order-service-frontend` on your enterprise host. Clone each public source repository locally, change its `origin` to the corresponding enterprise repository URL with `git remote set-url origin <enterprise-repository-url>`, then push its checked-out branch with `git push -u origin HEAD`, authenticating to your enterprise host when prompted. Skip the template steps below and follow the local CLI setup using the two enterprise clone URLs.
+
+Otherwise, follow these steps for **both** repositories:
 
 1. Sign in to GitHub and open the repository page. The button in the next step only appears when you are signed in.
 2. Select **Use this template** at the top right, then **Create a new repository** (not **Open in a codespace**).

@@ -1045,7 +1045,7 @@ session, or leave the model set to **Copilot Fusion**.
 Remain in the completed Project session after approving the plan. From that same session, send the following handoff prompt:
 
 ```text
-Execute the approved modernization plan, enforce the rulebook, and respect every dependency and validation gate.
+Start a new order-service-backend session with the modernize agent in Autopilot mode, using a branch or worktree that contains the approved plan, task graph, and Level 2 guardrails. In that session, execute the approved modernization plan from .github/modernize/<plan-name>/plan.md. Use .github/modernize/<plan-name>/tasks.json as the source of truth, enforce the rulebook, and respect every dependency and validation gate. Leave the planning session unchanged.
 ```
 ![Planning session creating a separate Autopilot implementation session from the approved plan](assets/start-implementation.png)
 

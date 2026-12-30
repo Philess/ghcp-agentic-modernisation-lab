@@ -294,6 +294,540 @@ If you face any challenge or bug running this workshop, please let us know. Your
 
 ---
 
+# Greenfield Quest: From a meeting to stacked PRs
+
+Levels 1 to 3 are **brownfield**: you modernize code that already exists. Before
+that, this quest is **greenfield**: you build something new in the
+[Order Service application](https://github.com/ABBARNABIL/order-service-backend#readme),
+starting from nothing but a meeting. You will not write a line of code
+yourself. Your job is to give Copilot a clear need, review the spec and the plan,
+and let several agents implement the feature in parallel.
+
+The feature: **operators must be able to delete an abandoned order before
+checkout or payment.** It needs a new API operation in the backend and a new
+button in the frontend, without breaking the existing order workflow.
+
+You have **one feature, two repositories and one shared spec**. Both teams
+need to agree on what happens when an operator clicks **Delete**. You will
+review that agreement once, then give it to two sessions that can work in
+parallel. Neither repository needs to change until implementation starts.
+
+<div class="info" data-title="Selected path" data-visible="$$copilot_cli$$">
+
+> You are on the **GitHub Copilot CLI** path.
+
+</div>
+
+<div class="info app-path" data-title="Selected path" data-visible="$$copilot_app$$">
+
+> You are on the **GitHub Copilot App** path.
+
+</div>
+
+<div data-hidden="$$copilot_cli$$">
+
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot CLI </button>
+
+</div>
+
+<div data-hidden="$$copilot_app$$">
+
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot App </button>
+
+</div>
+
+Here is the journey you will follow:
+
+| Step | What you do | What you get |
+| --- | --- | --- |
+| 1 | Prepare the shared resources | The `spec` skill, its template and the meeting transcript |
+| 2 | Read the meeting transcript | Decisions, postponed requests and open questions |
+| 3 | Write the spec with the skill | One validated `order-deletion.md` for both repositories |
+| 4 | Build the plan from the spec | Tasks ready to run in parallel |
+| 5 | Launch the implementation | Parallel sessions, one branch and one PR each |
+| 6 | Verify the feature | A working delete action, end to end |
+
+## Before you begin
+
+Make sure you completed all the required pre-requisites and installed the required tools. You should have a working environment with your selected GitHub Copilot client, your own copy of both repositories, and the backend and frontend able to run locally.
+
+This quest is independent from Levels 1 to 3: you do not need to migrate anything
+first. Do not edit application code yourself. The quest is complete when the
+feature is implemented in pull requests that you reviewed and verified.
+
+## Step 1: Discover the spec skill and share the workshop files
+
+A vague request produces plausible code that does the wrong thing. The most
+valuable moment in an agentic workflow is **before** the code: agreeing on a
+written spec. You will use a skill that does this job the same way every time.
+
+### What is a skill?
+
+A **skill** is a folder that teaches Copilot a procedure. It contains a
+`SKILL.md` file, and optionally supporting files such as templates or scripts.
+The file starts with a short header, then describes the procedure in Markdown:
+
+```text
+spec/
+├── SKILL.md            # the procedure, preceded by a name and a description
+└── spec-template.md    # a supporting file that the procedure refers to
+```
+
+```markdown
+---
+name: spec
+description: Turns a short written need from a prompt or GitHub issue into a one-page Markdown spec, then into ordered tasks ready to hand to coding agents. Use when asked to frame a need, write a spec, prepare or split work for agents, or before any non-trivial change.
+---
+```
+
+For installed skills, Copilot sees the `name` and the
+`description` of each one, and loads the full `SKILL.md` only when your request
+matches the description. You can also invoke a skill explicitly by name, for
+example `/spec`. This is why a good description matters: it is the trigger.
+
+If you want Copilot to discover a skill automatically, you can install it in several places:
+
+| Location | Available | Typical use |
+| --- | --- | --- |
+| `.github/skills/<name>/` in a repository | To everyone working on that repository | Team procedures versioned with the code |
+| `~/.copilot/skills/<name>/` | To you, in all your projects | Personal habits |
+| A plugin | To everyone who installs the plugin | Shared bundles, like the one you will install in Level 1 |
+
+<div class="info" data-title="note">
+
+> **Skill or instruction?** Use an instruction for a short rule that must always apply ("use Java 17 syntax"). Use a skill for a detailed procedure that is only needed sometimes ("how to turn a need into a spec"). Skills keep your context small: only their description is loaded until they are needed. Level 2 explains why this matters.
+
+</div>
+
+### The spec skill
+
+The `spec` skill of this workshop turns a need into a one-page spec, then into
+tasks that agents can execute. Open
+[its folder](https://github.com/Philess/ghcp-agentic-modernisation-lab/tree/main/.github/skills/spec)
+and read `SKILL.md` and `spec-template.md`. Identify the five phases:
+
+| Phase | What the skill makes Copilot do |
+| --- | --- |
+| 1. Get the need | Read it from its source, sort it into **decided**, **postponed** and **open questions**, and ask questions instead of inventing |
+| 2. Check the code | Read the real types, endpoints, units and error formats, and write a limit instead of an approximation |
+| 3. Write the spec | Fill the template: what it does, how we will know it works, what it must not break, out of scope |
+| 4. Split into tasks | One task = one agent = one PR; declare dependencies; keep tasks that touch the same files out of parallel runs |
+| 5. Deliver and stop | Save the spec and **stop** until a human has validated it |
+
+![The spec skill folder on GitHub with SKILL.md and spec-template.md](assets/greenfield-skill-folder.png)
+> Placeholder: screenshot of the `.github/skills/spec` folder on GitHub, showing `SKILL.md` and `spec-template.md`.
+
+### Save the workshop files locally
+
+Open each file below on GitHub and select **Download raw file**. Keep the
+original filenames. Save the first two files together in a folder named `spec`
+and the transcript next to that folder.
+
+| File | What you will use it for |
+| --- | --- |
+| [SKILL.md](https://github.com/Philess/ghcp-agentic-modernisation-lab/blob/main/.github/skills/spec/SKILL.md) | The instructions Copilot follows to write a spec and split it into tasks |
+| [spec-template.md](https://github.com/Philess/ghcp-agentic-modernisation-lab/blob/main/.github/skills/spec/spec-template.md) | The template the skill uses for each spec |
+| [order-deletion-meeting.md](https://github.com/Philess/ghcp-agentic-modernisation-lab/blob/main/docs/transcript/order-deletion-meeting.md) | The sample meeting you will read in Step 2 |
+
+<div data-visible="$$copilot_app$$">
+
+### Add the files to your Project Library
+
+In the GitHub Copilot app, open the **Order Service** Project you created in
+the prerequisites. Check that it includes both `order-service-backend` and
+`order-service-frontend`, then select **Library**.
+
+1. Select **Add > Add folder...** and choose the local `spec` folder.
+2. Select **Add > Add file...** and choose `order-deletion-meeting.md`.
+3. Check that you can open both files in `spec` and the transcript from the Library.
+
+![Order Service Project Library with the spec folder and meeting transcript](assets/greenfield-app-add-transcript.png)
+> Placeholder: screenshot of the Project **Library** showing `SKILL.md` and `spec-template.md` inside `spec`, alongside `order-deletion-meeting.md`.
+
+The Library makes the files available to sessions in this Project. It does
+not install a `/spec` command. Instead, name the files in Project Chat.
+Try this before writing the spec:
+
+```text
+Read SKILL.md and spec-template.md in the spec folder of the Project Library. Tell me which three sections are mandatory and when you must stop for my review. Confirm you can read both order-service-backend and order-service-frontend. Do not change any files.
+```
+
+![Project Chat using the shared skill and template across both repositories](assets/greenfield-app-shared-context.png)
+> Placeholder: screenshot of Project Chat identifying the three sections and confirming access to both repositories.
+
+</div>
+
+<div data-visible="$$copilot_cli$$">
+
+### Share the files with Copilot CLI
+
+For the CLI path, use a local folder instead of the app's Project Library.
+Create `order-service-shared` next to your two repositories, **outside both
+of them**. Put the `spec` folder and `order-deletion-meeting.md` inside it.
+In Codespaces, use **File > Add Folder to Workspace...** to open the new
+folder and upload the files there.
+
+In the CLI session you started from `order-service-backend` with access to
+`../order-service-frontend`, grant access to the shared folder:
+
+```bash
+/add-dir ../order-service-shared
+```
+
+![Copilot CLI with access to both repositories and the shared folder](assets/greenfield-cli-shared-context.png)
+> Placeholder: screenshot of the CLI confirming access to `../order-service-shared`.
+
+</div>
+
+<div class="info" data-title="tip">
+
+> The skill and template use `docs/specs/` by default. For this multi-repository feature, you will override that location in the prompt. Keep one shared spec so a change to the API contract only needs to be made once.
+
+</div>
+
+### Optional: create your own skill
+
+A skill is just Markdown, so you can write one in a minute. Ask Copilot to
+create a small personal skill and try it:
+
+```text
+Create a personal skill named `commit-message` in ~/.copilot/skills/commit-message/SKILL.md. Its description must say it is used whenever I ask for a commit message. The body asks for the Conventional Commits format, an imperative subject of 72 characters or less, and a body that explains why the change was made. Show me the file.
+```
+
+Then ask: `Write a commit message for my staged changes`, or invoke it directly
+with `/commit-message`. Change the description to something vague and try again:
+Copilot may no longer pick the skill by itself. The description is the trigger.
+
+![Copilot creating and using a personal commit-message skill](assets/greenfield-create-skill.png)
+> Placeholder: screenshot of the `commit-message` skill being created and then used.
+
+## Step 2: Bring the need: a meeting transcript
+
+Requirements rarely start as a spec. They start in a conversation. The `spec`
+skill accepts a **meeting transcript** as the source of the need and sorts what
+the team decided from what it postponed.
+
+<div class="info" data-title="note">
+
+> **In real life, use Work IQ.** [Work IQ](https://devblogs.microsoft.com/microsoft365dev/github-copilot-meets-microsoft-iq/) gives Copilot access to your Microsoft 365 context, such as meetings, emails and chats. With the Work IQ plugin installed, you could ask Copilot to find the meeting where a feature was discussed and use it as the source of the spec. Not everyone has Work IQ access, so this workshop provides a **sample transcript** instead. The rest of the quest is identical.
+
+</div>
+
+Open `order-deletion-meeting.md` from Step 1. The sample is a fictional
+9-minute kickoff meeting between a product owner, an operations manager, two
+developers and a QA engineer. As you read, note:
+
+- what was **decided** (scope, behavior, error cases);
+- what was **parked** for later;
+- what is still **unclear** and that only the code can answer.
+
+## Step 3: Write the spec with the skill
+
+<div data-visible="$$copilot_app$$">
+
+Open a new session in your **Order Service** Project. Use the Library files
+by name and ask Copilot to check the meeting decisions against both repositories:
+
+```text
+In the Project Library, follow spec/SKILL.md and use spec/spec-template.md to turn order-deletion-meeting.md into one spec. Include only what the team decided. Check order-service-backend and order-service-frontend, then ask me about anything still unclear.
+
+Override the default output location: save order-deletion.md only in the Project Library. Point both task prompts to that Library file instead of a repository path. Leave both repositories unchanged and stop for my review.
+```
+
+</div>
+
+<div data-visible="$$copilot_cli$$">
+
+In the same CLI session, use `@` to reference the shared files:
+
+```text
+Follow @../order-service-shared/spec/SKILL.md and use @../order-service-shared/spec/spec-template.md to turn @../order-service-shared/order-deletion-meeting.md into one spec. Include only what the team decided. Check this backend and ../order-service-frontend, then ask me about anything still unclear.
+
+Override the default output location: save the spec only as ../order-service-shared/order-deletion.md. Use its absolute path in both task prompts so they work from separate worktrees. Leave both repositories unchanged and stop for my review.
+```
+
+</div>
+
+![Copilot reading the shared skill, template and transcript](assets/greenfield-spec-session.png)
+> Placeholder: screenshot of the session using the shared files and checking both repositories.
+
+Watch how Copilot follows the skill:
+
+- it follows `SKILL.md` and uses `spec-template.md` for the structure;
+- it separates decided, parked and open points, and may ask you questions;
+- it reads the controller, the entity and the frontend API client **before** writing, and resolves the unit of the amount from the code rather than guessing;
+- it stops after writing the spec, as the skill requires.
+
+![Generated spec for the order deletion feature](assets/greenfield-spec-generated.png)
+> Placeholder: screenshot of the shared `order-deletion.md`, showing the three mandatory sections and the tasks table.
+
+### Review the spec
+
+The review of the spec is the step with the highest return in the whole flow:
+a wrong line here becomes a wrong feature in two pull requests. Check the spec
+against the transcript:
+
+| Check | What you should find |
+| --- | --- |
+| Scope | Only `PENDING` orders can be deleted, with a hard delete |
+| API contract | `DELETE /api/orders/{id}` returns 204 when deleted, 404 when the order does not exist, 409 with a `message` when the order is not pending |
+| Parked ideas | Cancelled status, undo, audit trail and bulk deletion are listed under **Out of scope**, with a reason |
+| Checks | The "how we will know it works" table uses values that are independent of the code (for example two orders of 12.50 and 7.50, total 20.00 then 7.50), not "the build passes" |
+| Stale screen | The backend enforces the pending rule at delete time, even if the order was moved to `PROCESSING` after the list was loaded |
+| Browser access | The backend allows the `DELETE` method for cross-origin calls |
+| Open questions | Three at most, and none that the code could have answered |
+| Tasks | One backend task and one frontend task, with the dependency declared |
+
+Compare the behavior and checks with the [reference spec](https://github.com/Philess/ghcp-agentic-modernisation-lab/blob/main/docs/specs/order-deletion.md).
+Keep your own task prompts pointing to the shared spec, not the example's
+repository path. Ask Copilot to fix anything missing and resolve any open questions.
+
+When you are satisfied, validate the spec in the same session:
+
+```text
+I reviewed the shared order-deletion.md. Update it in place: set Status to Validated and Validated by to my name. Do not copy it into either repository or start implementation.
+```
+
+<div data-visible="$$copilot_app$$">
+
+Open `order-deletion.md` in the Project Library and check that it shows
+**Validated**. The next session will use this file, not your chat history.
+
+</div>
+
+## Step 4: Build the plan from the spec
+
+The spec skill does not only write the spec: its fourth phase gives rules for
+splitting the work so that agents can run it in parallel. You now ask for the
+plan and check that these rules were applied.
+
+<div data-visible="$$copilot_app$$">
+
+Start a new session from your Project, switch it to **Plan** mode, and enter:
+
+```text
+Read the validated order-deletion.md and spec/SKILL.md from the Project Library. Plan the work across order-service-backend and order-service-frontend. Show which tasks can start in parallel, what they depend on and the merge order.
+
+For each task, give one agent a self-contained prompt for one PR. Start with "Read order-deletion.md in the Project Library." Name the repository, files, acceptance criterion and test that must fail before the change. Keep the plan in this session for review. Do not modify either repository.
+```
+
+![Plan mode session building the plan from the spec](assets/greenfield-plan-session.png)
+> Placeholder: screenshot of the Plan mode session that builds the plan from the spec.
+
+</div>
+
+<div data-visible="$$copilot_cli$$">
+
+In the same CLI session, press `Shift+Tab` until the status line shows **Plan** mode, then enter:
+
+```text
+Read the validated @../order-service-shared/order-deletion.md and @../order-service-shared/spec/SKILL.md. Plan the work across this backend and ../order-service-frontend. Show which tasks can start in parallel, what they depend on and the merge order.
+
+For each task, give one agent a self-contained prompt for one PR. Start with the absolute path to the shared spec. Name the repository, files, acceptance criterion and test that must fail before the change. Do not modify either repository.
+```
+
+![Copilot CLI plan ready for review](assets/greenfield-cli-plan-ready.png)
+> Placeholder: screenshot of the CLI plan ready for review.
+
+</div>
+
+### Check that the plan follows the skill
+
+Do not approve a plan because it looks plausible. Compare it with what the skill
+asks for:
+
+| What the skill asks for | What to look for in the plan |
+| --- | --- |
+| One task = one agent = one PR | A backend task and a frontend task, each with a single objective |
+| Declared dependencies | The frontend task depends on the backend API contract |
+| Ready for parallel runs | The two tasks touch different repositories and different files. The plan states that the frontend only relies on the API contract frozen in the spec (204, 404, 409), so both can start at the same time |
+| Merge order | Backend first, then frontend |
+| Self-contained prompts | Both prompts point to the same validated `order-deletion.md`. Each names the one repository the agent can change |
+| Test first | Each task names a test that fails before the change |
+| Acceptance criteria | They come from the checks of the spec, not from "the build passes" |
+
+![Generated plan with two tasks, their dependency and their parallelization](assets/greenfield-plan-tasks.png)
+> Placeholder: screenshot of the plan tasks showing the dependency, the files and the parallel start.
+
+<div class="info" data-title="tip">
+
+> If two tasks edit the same files, they must not run in parallel. Ask Copilot to merge them into one task, or to stack them in order. If the plan misses a rule, ask for a revision, for example: **"Task 2 only needs the API contract of the spec. Make it explicit that it can start in parallel with Task 1, and keep the merge order backend first."**
+
+</div>
+
+Ask for revisions until the scope, the dependencies and the parallelization
+match the spec. Keep the plan in the session: you will use it in the next step.
+
+## Step 5: Launch the implementation in parallel
+
+With independent tasks and self-contained prompts, you no longer need one agent
+to do everything in sequence. You can launch **one session per task**, each in
+its own branch, and let them work at the same time.
+
+<div data-visible="$$copilot_app$$">
+
+In **Project Chat**, paste the following prompt followed by the two task
+prompts from your reviewed plan. Both sessions will use the same Library
+file, but each will change only its own repository.
+
+```text
+Start two parallel sessions in this Project using the task prompts below: one for order-service-backend and one for order-service-frontend. Have each session read the validated order-deletion.md from the Project Library and confirm the DELETE contract before editing. If either session cannot read the spec, stop and tell me.
+
+Give each session its own worktree and branch. Run the failing test first, implement the task, then run the repository tests. Push each branch and open one PR per repository with the relevant acceptance checks and results. Link the backend PR from the frontend PR. Leave the shared files in the Library and do not merge anything.
+```
+
+Open the **Overview** tab of your Project. You should see two new sessions
+working at the same time, one per repository, each with its own branch.
+
+Compare the two sessions. The backend should return an empty `204` on success
+and a `409` with a `message` for a non-pending order. The frontend can test
+against those same responses while the endpoint is still being built.
+
+![Project overview showing the backend and frontend sessions working in parallel](assets/greenfield-parallel-sessions.png)
+> Placeholder: screenshot of the Project **Overview** with the two sessions in the **Working** group.
+
+Open each session to see its worktree, its branch and, when it is done, its
+pull request. If a session needs your input, it moves to **Needs input**:
+answer it from the session, or steer it with a short message.
+
+![Implementation session with its own branch and pull request](assets/greenfield-session-branch-pr.png)
+> Placeholder: screenshot of one implementation session showing its worktree, its branch and the opened pull request.
+
+</div>
+
+<div data-visible="$$copilot_cli$$">
+
+Exit Plan mode without starting implementation. In the same CLI session,
+enable fleet mode to run subagents in parallel, then enter the prompt:
+
+```text
+/fleet
+```
+
+```text
+Implement the reviewed plan with one subagent per task in parallel. Give both subagents the absolute path to @../order-service-shared/order-deletion.md. Keep the shared files outside both repositories. Each subagent works in its own git worktree and branch (feat/order-deletion-backend in order-service-backend, feat/order-deletion-frontend in order-service-frontend), runs the failing test first, implements the task, runs the repository tests, pushes its branch and opens a PR with `gh pr create`. Include the relevant acceptance checks and results in each PR. Link the backend PR from the frontend PR. Do not merge anything.
+```
+
+Follow the subagents while they work:
+
+```bash
+/tasks
+```
+
+![GitHub Copilot CLI showing two subagents working in parallel](assets/greenfield-cli-fleet.png)
+> Placeholder: screenshot of `/tasks` with the backend and frontend subagents running in parallel.
+
+Then, in each repository, check that the branches and the worktrees exist:
+
+```bash
+git worktree list
+gh pr list
+```
+
+</div>
+
+When the sessions are done, open the pull requests on GitHub. You should find:
+
+- a **backend** pull request on its own branch, with the `DELETE` endpoint, its tests and the README update;
+- a **frontend** pull request on its own branch, with the Delete action, its tests, and a link to the backend pull request it depends on;
+- the relevant acceptance checks and results in each description, so reviewers can verify the change without access to your Project Library or local files.
+
+![Backend and frontend pull requests linked as a dependency chain](assets/greenfield-stacked-prs.png)
+> Placeholder: screenshot of the two pull requests on GitHub, the frontend one referencing the backend one.
+
+<div class="info" data-title="note">
+
+> **A stack across two repositories.** The spec skill orders dependent tasks as a *stack* of pull requests: foundations first, user interface last. GitHub stacked pull requests are limited to a single repository, and here the backend and the frontend are two repositories. The stack is therefore expressed as a dependency chain: the backend pull request comes first, the frontend pull request points to it, and you merge them in that order. In Level 3, you will use `gh-stack` to build a real stack of pull requests inside one repository.
+
+</div>
+
+## Step 6: Verify the feature
+
+Agents can produce pull requests that look right. Before you trust them, run
+the feature yourself against the acceptance checks of the spec.
+
+**Backend.** In your `order-service-backend` repository, check out the backend
+pull request, run the tests and start the API:
+
+```bash
+gh pr checkout <backend-pull-request-number>
+mvn clean test
+mvn spring-boot:run
+```
+
+In another terminal, replay the checks of the spec. Create two orders for the
+same test customer:
+
+```bash
+curl -s -X POST http://localhost:8080/api/orders -H "Content-Type: application/json" -d '{"customer":"workshop","amount":12.50}'
+curl -s -X POST http://localhost:8080/api/orders -H "Content-Type: application/json" -d '{"customer":"workshop","amount":7.50}'
+curl -s http://localhost:8080/api/orders/customer/workshop/total
+```
+
+The total is `20.00`. Now delete the first order, using its `id` from the creation response:
+
+```bash
+curl -i -X DELETE http://localhost:8080/api/orders/<first-order-id>
+curl -i http://localhost:8080/api/orders/<first-order-id>
+curl -s http://localhost:8080/api/orders/customer/workshop/total
+```
+
+Expect an empty `204`, then a `404` on the detail, then a total of `7.50`.
+Check the rejection cases with an unknown id and with the seeded `PROCESSING`
+and `COMPLETED` orders (find their ids with `GET /api/orders`), and check the
+browser access with a preflight request:
+
+```bash
+curl -i -X DELETE http://localhost:8080/api/orders/9999
+curl -i -X DELETE http://localhost:8080/api/orders/<processing-order-id>
+curl -i -X DELETE http://localhost:8080/api/orders/<completed-order-id>
+curl -i -X OPTIONS http://localhost:8080/api/orders/1 -H "Origin: http://localhost:5173" -H "Access-Control-Request-Method: DELETE"
+```
+
+Expect `404` for the unknown id, `409` with a JSON `message` for the two other
+orders (which stay unchanged), and a response that allows `DELETE` for the preflight.
+
+**Frontend.** Keep the backend running. In a second terminal, check out the
+frontend pull request, run the tests and start the UI:
+
+```bash
+cd ../order-service-frontend
+gh pr checkout <frontend-pull-request-number>
+npm install
+npm test
+npm run build
+npm run dev
+```
+
+Open `http://localhost:5173` and go through the feature:
+
+![Order table where only the pending order has a Delete action](assets/order-deletion-eligible.png)
+> Only the pending rows offer a **Delete** action. Processing and completed rows do not.
+
+![Native confirmation dialog naming the order to delete](assets/order-deletion-confirm.png)
+> The confirmation names the order and warns that deletion is permanent. Dismissing it sends no request.
+
+![Order table after the deletion with updated summary metrics](assets/order-deletion-success.png)
+> After you accept, the row disappears and the summary recalculates without a page reload.
+
+![Activity line showing the error when the order can no longer be deleted](assets/order-deletion-refused.png)
+> To reproduce the refusal, open the confirmation on a pending row but do not accept yet. In a terminal, move that order to `PROCESSING`:
+> `curl -X PATCH "http://localhost:8080/api/orders/<order-id>/status?status=PROCESSING"`. Then accept the dialog: the backend answers `409`, the activity line shows its message, and the row and the metrics stay unchanged.
+
+Record anything that does not behave like the spec. If something is wrong, do
+not fix it by hand: ask the matching session to correct it, and run the check again.
+
+## Where to go next
+
+The Greenfield quest is finished. You went from a meeting to a validated spec, a
+plan built for parallel work, and a chain of pull requests produced by several
+sessions at the same time. Choose your next step:
+
+- **Continue with the brownfield levels.** Move on to **Level 1** to analyze and modernize the backend. Merge the backend pull request first, then the frontend one, so that the migration starts from a codebase that includes the new feature and its tests.
+- **Jump directly to the code review.** If you do not want to do the migration, go to **Level 4** and use Copilot code review on the pull requests you just created. Keep them open until then.
+
+---
+
 # Level 1: Analyze the existing and build a plan
 
 In this level, you will assess the

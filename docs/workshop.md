@@ -432,6 +432,10 @@ Run Order service Backend and Frontend
 
 ![GitHub Copilot app baseline session](assets/baseline-session.png)
 
+Your project will create dedicated session for these tasks and eventually require some input from you. 
+You can find it directly from the main session in your project or in your right panel, in the overview tab:
+![see background sessions status in overview](assets/project-overview-sessions.png)
+
 GitHub Copilot establishes a baseline by checking that the application runs
 before you make any changes. It runs the tests, starts the backend with
 `mvn -B spring-boot:run`, and loads the `runtime-validation` skill to verify

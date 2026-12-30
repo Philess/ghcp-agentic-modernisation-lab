@@ -404,8 +404,11 @@ If you want Copilot to discover a skill automatically, you can install it in sev
 The `spec` skill of this workshop turns a need into a one-page spec, then into
 tasks that agents can execute. Open
 [its folder](https://github.com/Philess/ghcp-agentic-modernisation-lab/tree/main/.github/skills/spec)
-and read `SKILL.md` and `spec-template.md`. Identify the five phases:
+and read `SKILL.md` and `spec-template.md`. 
 
+![The spec skill folder on GitHub with SKILL.md and spec-template.md](assets/greenfield-skill-folder.png)
+
+Identify the five phases:
 | Phase | What the skill makes Copilot do |
 | --- | --- |
 | 1. Get the need | Read it from its source, sort it into **decided**, **postponed** and **open questions**, and ask questions instead of inventing |
@@ -414,13 +417,12 @@ and read `SKILL.md` and `spec-template.md`. Identify the five phases:
 | 4. Split into tasks | One task = one agent = one PR; declare dependencies; keep tasks that touch the same files out of parallel runs |
 | 5. Deliver and stop | Save the spec and **stop** until a human has validated it |
 
-![The spec skill folder on GitHub with SKILL.md and spec-template.md](assets/greenfield-skill-folder.png)
-> Placeholder: screenshot of the `.github/skills/spec` folder on GitHub, showing `SKILL.md` and `spec-template.md`.
+
 
 ### Save the workshop files locally
 
 Open each file below on GitHub and select **Download raw file**. Keep the
-original filenames. Save the first two files together in a folder named `spec`
+original filenames. **Save the first two files together in a folder named `spec`**
 and the transcript next to that folder.
 
 | File | What you will use it for |
@@ -428,6 +430,8 @@ and the transcript next to that folder.
 | [SKILL.md](https://github.com/Philess/ghcp-agentic-modernisation-lab/blob/main/.github/skills/spec/SKILL.md) | The instructions Copilot follows to write a spec and split it into tasks |
 | [spec-template.md](https://github.com/Philess/ghcp-agentic-modernisation-lab/blob/main/.github/skills/spec/spec-template.md) | The template the skill uses for each spec |
 | [order-deletion-meeting.md](https://github.com/Philess/ghcp-agentic-modernisation-lab/blob/main/docs/transcript/order-deletion-meeting.md) | The sample meeting you will read in Step 2 |
+
+![spec folder with transcript file](assets/greenfield-spec-folder.png)
 
 <div data-visible="$$copilot_app$$">
 
@@ -442,18 +446,16 @@ the prerequisites. Check that it includes both `order-service-backend` and
 3. Check that you can open both files in `spec` and the transcript from the Library.
 
 ![Order Service Project Library with the spec folder and meeting transcript](assets/greenfield-app-add-transcript.png)
-> Placeholder: screenshot of the Project **Library** showing `SKILL.md` and `spec-template.md` inside `spec`, alongside `order-deletion-meeting.md`.
 
 The Library makes the files available to sessions in this Project. It does
 not install a `/spec` command. Instead, name the files in Project Chat.
 Try this before writing the spec:
 
 ```text
-Read SKILL.md and spec-template.md in the spec folder of the Project Library. Tell me which three sections are mandatory and when you must stop for my review. Confirm you can read both order-service-backend and order-service-frontend. Do not change any files.
+Read the content of SKILL.md and spec-template.md in the spec folder of the Project Library and tell me which three sections are mandatory in specifications and when you must stop for my review.
 ```
 
 ![Project Chat using the shared skill and template across both repositories](assets/greenfield-app-shared-context.png)
-> Placeholder: screenshot of Project Chat identifying the three sections and confirming access to both repositories.
 
 </div>
 
@@ -499,7 +501,6 @@ with `/commit-message`. Change the description to something vague and try again:
 Copilot may no longer pick the skill by itself. The description is the trigger.
 
 ![Copilot creating and using a personal commit-message skill](assets/greenfield-create-skill.png)
-> Placeholder: screenshot of the `commit-message` skill being created and then used.
 
 ## Step 2: Bring the need: a meeting transcript
 
@@ -525,14 +526,21 @@ developers and a QA engineer. As you read, note:
 
 <div data-visible="$$copilot_app$$">
 
-Open a new session in your **Order Service** Project. Use the Library files
-by name and ask Copilot to check the meeting decisions against both repositories:
+In your **Order Service** Project, kickstart a new task and use the Library files
+by name to ask Copilot to check the meeting decisions against both repositories:
 
 ```text
-In the Project Library, follow spec/SKILL.md and use spec/spec-template.md to turn order-deletion-meeting.md into one spec. Include only what the team decided. Check order-service-backend and order-service-frontend, then ask me about anything still unclear.
+Start a new session to draft a spec from @order-deletion-meeting.md using spec/SKILL.md and  spec/spec-template.md. Include only what the team decided. Check order-service-backend and order-service-frontend, then ask me about anything still unclear.
 
-Override the default output location: save order-deletion.md only in the Project Library. Point both task prompts to that Library file instead of a repository path. Leave both repositories unchanged and stop for my review.
+Save order-deletion.md only in the Project Library for now. Point both task prompts to that Library file. Leave both repositories unchanged and stop for my review.
 ```
+
+<div class="tip" data-title="tip">
+
+> Typing @ in the chat you'll be able to select and directly reference the transcript file for copilot  
+</div>
+
+**Optionally** You can also decide to save the spec for each project tasks directly in an issue in each repo once it's ready. It will help you organize your work more efficiently and then dispatch tasks, but also the branches and commit to these specs.
 
 </div>
 
@@ -548,18 +556,21 @@ Override the default output location: save the spec only as ../order-service-sha
 
 </div>
 
+Copilot starts a new session and will potentially ask you for inputs:
 ![Copilot reading the shared skill, template and transcript](assets/greenfield-spec-session.png)
-> Placeholder: screenshot of the session using the shared files and checking both repositories.
 
-Watch how Copilot follows the skill:
+As explained by copilot itself you can see the sessions in progress from the `Overview` view you can find by opening the right panel exactly as the `Library` view.
+
+Watch in the session how Copilot follows the skill:
 
 - it follows `SKILL.md` and uses `spec-template.md` for the structure;
 - it separates decided, parked and open points, and may ask you questions;
 - it reads the controller, the entity and the frontend API client **before** writing, and resolves the unit of the amount from the code rather than guessing;
+- it eventually ask you questions to define some whitespace not adressed in the meeting
 - it stops after writing the spec, as the skill requires.
 
+
 ![Generated spec for the order deletion feature](assets/greenfield-spec-generated.png)
-> Placeholder: screenshot of the shared `order-deletion.md`, showing the three mandatory sections and the tasks table.
 
 ### Review the spec
 
@@ -603,7 +614,10 @@ plan and check that these rules were applied.
 
 <div data-visible="$$copilot_app$$">
 
-Start a new session from your Project, switch it to **Plan** mode, and enter:
+Go back to the main session of your Project, and switch to **Plan** mode. It's a specialized mode dedicated to prepare very detailed plans in markdown for complex task and refine it BEFORE running it. It's a good practice to adopt for every developer.
+
+![switch copilot to plan mode](assets/greenfield-app-plan-mode.png)
+Type the following instructions:
 
 ```text
 Read the validated order-deletion.md and spec/SKILL.md from the Project Library. Plan the work across order-service-backend and order-service-frontend. Show which tasks can start in parallel, what they depend on and the merge order.
@@ -612,7 +626,7 @@ For each task, give one agent a self-contained prompt for one PR. Start with "Re
 ```
 
 ![Plan mode session building the plan from the spec](assets/greenfield-plan-session.png)
-> Placeholder: screenshot of the Plan mode session that builds the plan from the spec.
+
 
 </div>
 
@@ -647,7 +661,7 @@ asks for:
 | Acceptance criteria | They come from the checks of the spec, not from "the build passes" |
 
 ![Generated plan with two tasks, their dependency and their parallelization](assets/greenfield-plan-tasks.png)
-> Placeholder: screenshot of the plan tasks showing the dependency, the files and the parallel start.
+
 
 <div class="info" data-title="tip">
 

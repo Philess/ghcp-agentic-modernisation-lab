@@ -60,13 +60,13 @@ instructions for your selected path.
 
 <div data-hidden="$$copilot_cli$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"> Use GitHub Copilot CLI </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot CLI </button>
 
 </div>
 
 <div data-hidden="$$copilot_app$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"> Use GitHub Copilot App </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot App </button>
 
 </div>
 
@@ -109,17 +109,37 @@ There are different ways to get access to GitHub Copilot:
 
 </div>
 
-## Fork the repository
+## Create your own copy of the repositories
 
-This workshop uses the following GitHub Repository: [Copilot Agentic Lab repository on GitHub](https://github.com/Philess/ghcp-agentic-modernisation-lab)
+The sample application is split into two independent repositories, like most real-world systems:
 
-This repository contains a code starter that will help you experiment all capabilities with GitHub Copilot. Take the time to look at the architecture design displayed.
+| Repository | Content |
+| --- | --- |
+| [order-service-backend](https://github.com/ABBARNABIL/order-service-backend) | The Spring Boot Order Service API that you will modernize. |
+| [order-service-frontend](https://github.com/ABBARNABIL/order-service-frontend) | The React (Vite) operations UI that consumes the API. |
 
-Start by creating **your own fork** of the repository by clicking on the `Fork` button on the top right of the repository page. It will create a copy of the repository in your own GitHub account and you will be free to make any changes you want.
+Working across separate repositories shows how GitHub Copilot keeps the context of a whole system, not only a single codebase.
 
-![fork repo](assets/fork-repo.png)
+Both are [template repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template): you create **your own copy** of each one, without forking it, and you are free to make any changes you want.
 
-## Set up your selected GitHub Copilot client
+**Using an enterprise account on GHE.com?** That account cannot use the GitHub.com template flow below. If your enterprise permits importing this public sample, create empty private or internal repositories named `order-service-backend` and `order-service-frontend` on your enterprise host. Clone each public source repository locally, change its `origin` to the corresponding enterprise repository URL with `git remote set-url origin <enterprise-repository-url>`, then push its checked-out branch with `git push -u origin HEAD`, authenticating to your enterprise host when prompted. Skip the template steps below and follow the local CLI setup using the two enterprise clone URLs.
+
+Otherwise, follow these steps for **both** repositories:
+
+1. Sign in to GitHub and open the repository page. The button in the next step only appears when you are signed in.
+2. Select **Use this template** at the top right, then **Create a new repository** (not **Open in a codespace**).
+3. Choose the **Owner**: your account, or an organization where you can create repositories.
+4. Enter the **same repository name** as the original. The rest of the workshop uses these names.
+5. Choose the visibility (any option works), then select **Create repository**.
+
+![Use this template menu with Create a new repository highlighted](assets/use-template.png)
+
+You can also open the form with the name already filled in:
+
+- [Create your copy of order-service-backend](https://github.com/new?template_owner=ABBARNABIL&template_name=order-service-backend&name=order-service-backend)
+- [Create your copy of order-service-frontend](https://github.com/new?template_owner=ABBARNABIL&template_name=order-service-frontend&name=order-service-frontend)
+
+## Set up your GitHub Copilot client to work on the project
 
 <div data-visible="$$copilot_cli$$">
 
@@ -127,13 +147,15 @@ You can run GitHub Copilot CLI in GitHub Codespaces or on your local computer.
 
 **Option 1: Use GitHub Copilot CLI in Codespaces**
 
-The environment is already configured to work with [GitHub Codespaces](https://github.com/features/codespaces), you can find the configuration files in the *.devcontainer* folder.
+The backend repository is already configured to work with [GitHub Codespaces](https://github.com/features/codespaces), you can find the configuration files in its *.devcontainer* folder.
 
-To start programming just start a new codespace and you are ready to go, don't need to install anything.
+To start programming just start a new codespace **on your copy of `order-service-backend`** and you are ready to go, don't need to install anything.
 
 <div class="info" data-title="note">
 
 > Every individual users of GitHub has a free plan to run the codespace to let you try it with a free 120 core-hours per month [See Pricing](https://github.com/settings/billing/summary)
+>
+> If your GitHub account is managed by your company, your copies must belong to an organization that pays for Codespaces. Otherwise, use option 2.
 
 </div>
 
@@ -142,30 +164,57 @@ To start programming just start a new codespace and you are ready to go, don't n
 After just a few seconds, you will be redirected to your Codespace environment, a full development environment ready to go in the browser.
 **You can start coding right away**, your environment and dependencies are already installed and configured.
 
-Open a terminal in the Codespace and launch GitHub Copilot CLI:
+Open a terminal in the Codespace, clone your copy of the frontend next to the
+backend (replace `<your-account>` with the account or organization that owns
+it), and launch GitHub Copilot CLI with access to both repositories:
 
 ```bash
-copilot
+gh repo clone <your-account>/order-service-frontend ../order-service-frontend
+copilot --add-dir ../order-service-frontend
 ```
 
 Your GitHub account and Copilot license are available automatically in the
 Codespace.
 
+<div class="info" data-title="note">
+
+> By default, a codespace can only read public repositories and the repository
+> it was started from. If your copy of the frontend is private or internal,
+> replace the first command with this one. It signs you in to GitHub before
+> cloning (keep the suggested answers):
+>
+> ```bash
+> (unset GITHUB_TOKEN; gh auth login &&
+>  gh repo clone <your-account>/order-service-frontend ../order-service-frontend)
+> ```
+
+</div>
+
 **Option 2: Use GitHub Copilot CLI locally**
 
 Install [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
 
-Clone the repo locally. Start from your repo on GitHub.com and select Code => Local => copy URL to clipboard
+Clone both copies side by side. Start from each copy on GitHub.com and select Code => Local => copy URL to clipboard
 ![copy repo path to clipboard](assets/cli-copy-repo-url.png)
 
-And in target repo, open a new terminal and type:
+Then open a new terminal in a working folder and type:
 ```bash
-git clone *the_repo_path*
-cd ghcp-agentic-modernisation-lab
-copilot
+git clone *your_backend_repo_url* order-service-backend
+git clone *your_frontend_repo_url* order-service-frontend
+cd order-service-backend
+copilot --add-dir ../order-service-frontend
 ```
 
 Sign in with the GitHub account that has access to Copilot when prompted.
+
+<div class="info" data-title="note">
+
+> Copilot CLI works from the backend repository, the one you will modernize.
+> `--add-dir` grants it access to the frontend repository as well, so it can
+> reason about the whole system. In an existing session, you can do the same
+> with `/add-dir ../order-service-frontend`.
+
+</div>
 
 </div>
 
@@ -174,10 +223,22 @@ Sign in with the GitHub account that has access to Copilot when prompted.
 Install the [GitHub Copilot app](https://github.com/features/ai/github-app),
 launch it, and sign in with the GitHub account that has access to Copilot.
 
-Open your forked repository in the app, then create a new chat with
-`Ctrl+Shift+O`.
+**Create a Copilot Project for the Order Service**
 
-![GitHub Copilot app new chat](assets/ghcp-app-new-chat.png)
+
+We will use the Projects feature from GitHub Copilot that is really powerfull to run multiple agents and automations in a common context.
+Project groups several repositories, a common memory and documents library so that Copilot sessions share the context of the whole system. 
+
+Create a new Project named `Order Service`, thenadd your two copies to it as GitHub repositories. Replace `<your-account>` with the account or organization that owns them:
+
+- `<your-account>/order-service-backend`
+- `<your-account>/order-service-frontend`
+
+![create project on copilot app](assets/create-project-copilot-app.png)
+
+![add repos to project](assets/add-both-repos.png)
+
+![project ready to start a new session](assets/project-session.png)
 
 </div>
 
@@ -206,8 +267,7 @@ Open a GitHub Copilot CLI session and enter this prompt:
 
 <div data-visible="$$copilot_app$$">
 
-In the GitHub Copilot app, open a new chat with `Ctrl+Shift+O` and enter this
-prompt:
+In the GitHub Copilot app Project chat enter this prompt:
 
 </div>
 
@@ -219,15 +279,12 @@ I need some tools to run a workshop. Help me install:
 
 ## How to run the code?
 
-Everything is detailed in the bundled
-[Order Service README](../app/Java%20-%20Spring%20Boot/Order%20Service/README.md).
-From the workshop repository root, first change to the application directory:
+Everything is detailed in each repository README:
 
-```bash
-cd "app/Java - Spring Boot/Order Service"
-```
+- [Order Service backend README](https://github.com/ABBARNABIL/order-service-backend#readme): run `mvn spring-boot:run` from the backend repository root. The API listens on `http://localhost:8080`.
+- [Order Service frontend README](https://github.com/ABBARNABIL/order-service-frontend#readme): run `npm install` and `npm run dev` from the frontend repository root. The UI listens on `http://localhost:5173` and proxies `/api` calls to the backend.
 
-Take a look at it, and be sure to run at least the front-end app before going further, it will be mandatory to complete the tutorial.
+Take a look at them, and be sure to run at least the front-end app before going further, it will be mandatory to complete the tutorial.
 
 ## Help us improve this Workshop
 
@@ -240,7 +297,7 @@ If you face any challenge or bug running this workshop, please let us know. Your
 # Level 1: Analyze the existing and build a plan
 
 In this level, you will assess the
-[Order Service application](../app/Java%20-%20Spring%20Boot/Order%20Service/README.md)
+[Order Service application](https://github.com/ABBARNABIL/order-service-backend#readme)
 before changing any code. The goal is to establish a trustworthy baseline,
 identify modernization risks and opportunities, define a target state, and
 produce an actionable plan.
@@ -259,19 +316,19 @@ produce an actionable plan.
 
 <div data-hidden="$$copilot_cli$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"> Use GitHub Copilot CLI </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot CLI </button>
 
 </div>
 
 <div data-hidden="$$copilot_app$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"> Use GitHub Copilot App </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot App </button>
 
 </div>
 
 ## Before you begin
 
-Make sure you completed all the required pre-requisites and installed the required tools. You should have a working environment with your selected GitHub Copilot client. You should also have forked the repository and have access to the code.
+Make sure you completed all the required pre-requisites and installed the required tools. You should have a working environment with your selected GitHub Copilot client. You should also have your own copy of both repositories and access to the code.
 
 Do not start upgrading dependencies or editing application code yet. Level 1
 is complete when the findings and plan have been reviewed.
@@ -363,44 +420,35 @@ You can view installed plugin skills, MCP servers, and agent commands with:
 ## Step 2: Establish the current baseline
 
 Before asking GitHub Copilot to assess the project, confirm that the existing
-application can be built and tested in its current state. From the Order
-Service project directory
+application can be built and tested in its current state. Let's run the backend and frontend app to establish a baseline.
 
 <div data-visible="$$copilot_app$$">
 
-In the GitHub Copilot app, start a new session in your forked lab repository.
+In the GitHub Copilot app Project Chat, enter this prompt:
 
-![GitHub Copilot app menu for adding a local folder, GitHub repository, or repository URL](assets/add-repo.png)
-![Order Service repository with a new session in the GitHub Copilot app sidebar](assets/new-session.png)
-> Create a new session for the baseline checks. Keeping this work in a separate
-> session makes the original build and runtime evidence easier to review later.
-
-Enter `!` alone on an empty prompt to enter shell mode.
-
-```bash
-cd "app/Java - Spring Boot/Order Service"
+```
+Run Order service Backend and Frontend
 ```
 
-![GitHub Copilot app shell mode command prompt](assets/shell-command.png)
-> Shell mode runs commands directly in the repository environment. Change to
-> the Order Service directory, then run `mvn clean test` and `mvn clean package`.
-> Record any failure.
+![GitHub Copilot app baseline session](assets/baseline-session.png)
 
-![GitHub Copilot app terminal showing the baseline Maven commands](assets/terminal-run.png)
-> After the tests and package build complete, run `mvn spring-boot:run` to start
-> the backend. Leave this terminal running for the API and frontend checks.
-> Open the built-in interactive browser canvas to view the API response.
+Your project will create dedicated session for these tasks and eventually require some input from you. 
+You can find it directly from the main session in your project or in your right panel, in the overview tab:
+![see background sessions status in overview](assets/project-overview-sessions.png)
 
-![GitHub Copilot app terminal running Spring Boot application](assets/spring-boot-run.png)
+GitHub Copilot establishes a baseline by checking that the application runs
+before you make any changes. It runs the tests, starts the backend with
+`mvn -B spring-boot:run`, and loads the `runtime-validation` skill to verify
+that the running application responds as expected.
+
+![Run backend session](assets/run-backend-session.png)
+
+![GitHub Copilot running Spring Boot application](assets/spring-boot-run.png)
 > Confirm that Spring Boot starts without errors and note any warnings. Open
 > `http://localhost:8080/api/orders` to verify that the seeded API responds.
 
 ![GitHub Copilot app browser view](assets/github-app-browser.png)
 > The browser response establishes the baseline API contract.
-
-![GitHub Copilot app terminal running frontend application](assets/terminal-frontend-run.png)
-> Open another terminal, change to the `frontend` directory, and run
-> `npm install` followed by `npm run dev`. Keep the backend running.
 
 ![GitHub Copilot app terminal running frontend application](assets/running-frontend.png)
 > Open `http://localhost:5173` (or click on the link in the terminal in codespace) and confirm that the order list loads from the
@@ -411,11 +459,7 @@ cd "app/Java - Spring Boot/Order Service"
 
 <div data-visible="$$copilot_cli$$">
 
-Open another terminal in the repo folder and type:
-
-```bash
-cd "app/Java - Spring Boot/Order Service"
-```
+Open another terminal in your `order-service-backend` repository and type:
 
 ```bash
 mvn clean test
@@ -438,10 +482,11 @@ Confirm that the seeded Order API responds at
 curl http://localhost:8080/api/orders
 ```
 
-In a second terminal, install and start the frontend:
+In a second terminal, install and start the frontend from your
+`order-service-frontend` repository, cloned next to the backend:
 
 ```bash
-cd frontend
+cd ../order-service-frontend
 npm install
 npm run dev
 ```
@@ -459,7 +504,7 @@ part of the baseline.
 
 </div>
 
-Inspect the repository and capture:
+Inspect the repositories and capture:
 
 - modules and their responsibilities;
 - current Java version, build tool, and Spring Boot versions;
@@ -469,7 +514,7 @@ Inspect the repository and capture:
 ## Step 3: Check modernization readiness
 
 The plugin discovers Java projects from a `pom.xml` file. From
-the Order Service project directory, confirm that the build file is present and
+the root of your `order-service-backend` repository, confirm that the build file is present and
 check the required tools:
 
 ```bash
@@ -487,20 +532,24 @@ that will be needed in later levels.
 
 <div data-visible="$$copilot_app$$">
 
-Start by selecting the "Auto" model to let copilot choose the most token and performance optimized model for the coming task.
+In the session's model picker, select **Copilot Fusion**. 
 
-In the Session, select the `modernize-java-assessment` agent.
-![Default agent selector in a new GitHub Copilot app session](assets/agent-select.png)
-![Agent selector with modernize-java-assessment selected](assets/java-assessment-agent.png)
+<div class="info" data-title="What is Copilot Fusion?">
+
+> [Learn more about Copilot Fusion in GitHub Docs](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/models/copilot-fusion).
+
+</div>
+
+![Copilot Fusion selected in the model picker](assets/fusion-selection.png)
 
 </div>
 
 <div data-visible="$$copilot_cli$$">
 
-From the root of your forked lab repository, start GitHub Copilot CLI:
+From the root of your `order-service-backend` repository, start GitHub Copilot CLI with access to the frontend repository:
 
 ```bash
-copilot
+copilot --add-dir ../order-service-frontend
 ```
 
 Enter `/model` and enter, and then select the "Auto" model to let copilot choose the most token and performance optimized model.
@@ -511,7 +560,7 @@ preferred model.
 
 </div>
 
-Send the following prompt to the agent:
+Send the following prompt to the Project chat:
 
 ```text
 Assess this Java application Order Service for migration to Java 25, upgrading Spring Boot, and remediating security vulnerabilities.
@@ -526,24 +575,44 @@ index, and checked-out branch. This gives Copilot an isolated workspace in
 which to analyze the application without changing the files in your main
 working directory, and it allows multiple agent sessions to work in parallel.
 
-The assessment agent delegates the detailed analysis to a specialized subagent,
-which starts as a background task. The **Background** indicator shows that the
-subagent is still running and can be opened to monitor its progress. Wait for
-the background task to finish and return its evidence-based findings before
-reviewing the generated assessment report.
+**[Tracking and steering work](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects#tracking-and-steering-work)**
 
-![Assessment session showing the created worktree and a running background task](assets/assessment-sub-agent.png)
+![Order Service assessment session in the GitHub Copilot app](assets/project-session-assessment.png)
 
-![Completed assessment session beside the evidence-based Order Service assessment summary](assets/assessment-sub-agent-session.png)
+> In the `Order Service` Project, select **Overview** at the top of the right-hand panel.
+> Under **Working**, the **Java 25 migration assessment** shows its current step
 
-![Assessment artifact confirmation showing the path to assessment.md](assets/assessment-report.png)
+**Overview** groups work by status. Check **Needs input** first so you can respond to any requests.
 
-<div class="info" data-title="note">
+- **Needs input:** Decisions, reviews, or permission requests waiting for you.
+- **Open:** Work with an open pull request, including the session status, pull request link, and lines added and deleted.
+- **Working:** Sessions currently running.
+- **Done:** Completed work you can revisit.
 
-> Depending on the assessment workflow, the agent can generate either an
-> `assessment.md` Markdown report or a structured `report.json` artifact.
+Select **Java 25 migration assessment** to inspect the backend session.
 
-</div>
+![Java 25 migration assessment open beside the Project chat, with Worktree ready highlighted](assets/assessment-session-overview.png)
+
+> **Worktree ready** confirms that Copilot has prepared an isolated checkout.
+> In **Chat**, review the instructions sent from the Project. Use **Changes** to
+> check that Copilot has not modified application code during the assessment.
+
+Select **Background** at the bottom of the session to see which tasks are still running.
+
+![Subagent activity for the Order Service assessment](assets/assessment-sub-agents.png)
+
+> In this run, the assessment agent launched seven subagents in parallel. One
+> checked dependencies for known vulnerabilities (CVEs). The other six checked
+> the code for common weaknesses (CWEs). Wait for the main session to finish validating the results before reviewing the report.
+
+**[Sharing context and reviewing artifacts](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects#sharing-context-and-reviewing-artifacts)**
+
+Return to **Overview** and select **Library** at the top of the right-hand panel.
+you will find artifacts GitHub Copilot generated for the Project.
+
+![Library tab highlighted above four Order Service artifacts grouped under Today](assets/assessment-library.png)
+
+> Open **Order Service Java 25 migration assessment**.
 
 </div>
 
@@ -560,7 +629,7 @@ You will be prompted to allow Copilot to run some commands along the way.
 
 Assessment agent first identifies the application structure and technology stack. It locates the relevant source directories, build files, dependency manifests, tests, configuration, deployment files, and existing modernization artifacts.
 
-After the assessment is complete, the agent generates an assessment artifact that includes a summary of the findings and recommendations. Depending on the workflow, this can be a Markdown report (`assessment.md`) or a structured JSON report (`report.json`).
+After the assessment is complete, the agent generates an assessment artifact that includes a summary of the findings and recommendations. Depending on the workflow, this can be a Markdown report (`assessment.md`)
 
 <div data-visible="$$copilot_cli$$">
 
@@ -576,7 +645,8 @@ You can **ctrl+click** on the report path to open it.
 Take time to review the content.
 </div>
 
-![Assessment report showing the current state and modernization targets](assets/assessment-md.png)
+![Assessment report showing the current state and modernization targets](assets/assessment-artifact-report.png)
+
 > The opening inventory compares the current Java 8 and Spring Boot 2.7 stack with the Java 25 and Spring Boot 3.5 targets. It also surfaces end-of-life components and vulnerable dependencies that require attention.
 
 ![Assessment report showing the current state and modernization targets](assets/assessment-blockers-md.png)
@@ -589,56 +659,35 @@ Take time to review the content.
 > The recommended sequence isolates risk into testable stages: remediate CVEs first, move to Java 17, complete the Spring Boot and Jakarta migration, and then advance to Java 25. Running the full test suite after each stage makes failures easier to identify and resolve.
 
 
-
 ## Step 5: Validate and refine the findings
 
 Compare each material finding in the assessment artifact with the baseline
 evidence. Correct unsupported assumptions, add missed dependencies and
 constraints, and record which recommendations you accept, reject, or defer
-before planning. If the assessment is in `report.json`, also confirm that the
-JSON is valid and that the accepted findings, evidence, risks, and
-recommendations are present before using it as the planning handoff.
+before planning.
 
 ## Step 6: Build the modernization plan
 
 Now that the assessment is complete and validated, you can generate a modernization plan. The plan organizes the recommended tasks into a prioritized sequence of executable steps, including validation criteria for each task.
 
-It's time to start fresh with a new Copilot session !
-
-### Why start a new session?
-
 The first session has completed its assessment role and externalized the information needed for planning into a repository artifact:
 
-- The assessment artifact (`./assessment/assessment.md` or `./assessment/report.json`) contains the validated findings, supporting evidence, risks, and recommendations.
+- The assessment artifact (`assessment.md`) contains the validated findings, supporting evidence, risks, and recommendations.
 
-This artifact provides a durable handoff between the assessment and planning phases, so the planning agent does not need the assessment conversation itself. That conversation may contain source-code scans, command output, subagent messages, intermediate conclusions, and repeated findings. Continuing in the same session makes that history compete with the plan for space in the model's context window and can cause Copilot to process more tokens on every turn.
-
-Starting a new session gives the planner a clean context. Copilot only needs to load the final assessment artifact, the planning prompt, and any relevant project files. This reduces unnecessary token usage, leaves more context capacity for producing a detailed plan, and prevents superseded assessment discussions from distracting the planner from the validated findings.
-
-> **Important:** Before requesting the handoff, make sure the completed assessment artifact (`assessment.md` or `report.json`) is saved and available on the branch or worktree that the new session will use. The artifact carries the work forward; the previous chat history does not.
+This artifact provides a durable handoff between the assessment and planning phases.
 
 <div data-visible="$$copilot_app$$">
 
-You do not need to create the session or change its mode manually. From the completed assessment session, copy and send the following prompt:
+You do not need to create the session or change its mode manually. From the Project completed assessment session, copy and send the following prompt:
 
-<div class="info" data-title="tip">
-
-> By typing @, you will have a filepicker to help you provide the exact path.
->
-> If your workflow produced the JSON artifact instead, replace
-> `@./assessment/assessment.md` in the prompt with `@./assessment/report.json`.
-
-</div>
 
 ```text
-First persist and commit the completed assessment artifact at @./assessment/assessment.md so it is available to and can be read by the planning session. After that, create a new session for this repository in Plan mode, using Auto mode for model selection. In the new session, use the committed assessment artifact as the source of truth to create a prioritized, executable modernization plan for the Order Service. Preserve the validated target state and accepted recommendations recorded in this artifact. Include dependencies, risk, scope, and validation criteria for every task. Keep this assessment session unchanged and perform all planning in the new session.
+Use the assessment artifact as the source of truth to create a prioritized, executable modernization plan for the Order Service. Preserve the validated target state and accepted recommendations recorded in this artifact. Include dependencies, risk, scope, and validation criteria for every task. Keep this assessment session unchanged and perform all planning in the new session.
 ```
 
-> **Note:** The prompt requests **Auto** mode for model selection, but you can instead select a reasoning model for planning the modernization.
+![Assessment session creating an isolated planning session](assets/start-new-plan-session.png)
 
-![Assessment session creating an isolated planning session](assets/start-new-session.png)
-
-> Copilot confirms that it created a separate planning session grounded in the assessment artifact. The assessment session remains unchanged and only coordinates the handoff.
+> GitHub Copilot confirms that it created a separate planning session grounded in the assessment artifact. The assessment session remains unchanged and only coordinates the handoff.
 
 ![New planning session running in Plan mode with the planning coordinator](assets/plan-new-session.png)
 
@@ -648,25 +697,15 @@ First persist and commit the completed assessment artifact at @./assessment/asse
 
 > Copilot first presents a concise plan summary for review. It preserves the validated security-first sequence, orders the migration tasks by dependency, identifies the files it will generate, and waits for approval.
 
-![Full modernization plan showing the target state and executable tasks](assets/plan-details.png)
+> Inspect the complete proposal. Verify the problem statement, target Java and Spring Boot versions, task priorities, exact scope, and task ordering against the validated assessment.
 
-> Select **View full plan** to inspect the complete proposal. Verify the problem statement, target Java and Spring Boot versions, task priorities, exact scope, and task ordering against the validated assessment.
-
-![Modernization plan dependency gates and persistent artifact outputs](assets/plan-details-tasks.png)
-
-> The final sections define release gates between the security, Spring Boot, Java 21, and Java 25 stages. They also identify the persistent `plan.md` and `tasks.json` outputs and confirm that the assessment artifact remains read-only.
-
-![Plan approval gate with implementation and revision options](assets/approve-for-implementation.png)
-
-> The completed plan pauses at an explicit approval gate. Review the full plan before selecting **Approve and implement with autopilot**; alternatively, exit Plan mode to continue manually or request changes when the scope, sequencing, or validation criteria need refinement.
+> The completed plan pauses at an explicit approval gate. Review the full plan before selecting **Approve and implement this plan**; alternatively, exit Plan mode to continue manually or request changes when the scope, sequencing, or validation criteria need refinement.
 
 ![Generated modernization tasks JSON showing task metadata and dependencies](assets/plan-tasks.png)
 
 > After approval, Copilot persists the executable task graph in `tasks.json`. Each task records its type, exact requirements, dependencies, and measurable success criteria, enabling the implementation agents to execute work in the intended order and verify every result.
 
 ![Planning session confirming that plan.md and tasks.json were validated and saved](assets/approved-plan.png)
-
-> After approval, Copilot validates and saves the two planning artifacts, `plan.md` and `tasks.json`, under `.github/modernize/<plan-name>/`. No modernization tasks are executed at this stage.
 
 </div>
 
@@ -702,12 +741,6 @@ To open it in edit mode and make manual changes just do `ctrl+y` and you'll be a
 
 </div>
 
-When the plan is ready, enter:
-
-```text
-Persist the approved modernization plan as plan.md and tasks.json under .github/modernize/<plan-name>/. Validate both artifacts and stop without executing any modernization task.
-```
-
 <div data-visible="$$copilot_cli$$">
 
 Confirm that both files were written and that no application source files were
@@ -734,13 +767,13 @@ changed. On codespace, if you don't  see the files in the file explorer, hit the
 
 <div data-hidden="$$copilot_cli$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"> Use GitHub Copilot CLI </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot CLI </button>
 
 </div>
 
 <div data-hidden="$$copilot_app$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"> Use GitHub Copilot App </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot App </button>
 
 </div>
 
@@ -943,13 +976,13 @@ Guardrails are essential to improve the quality and reliability with AI-driven d
 
 <div data-hidden="$$copilot_cli$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"> Use GitHub Copilot CLI </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot CLI </button>
 
 </div>
 
 <div data-hidden="$$copilot_app$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"> Use GitHub Copilot App </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot App </button>
 
 </div>
 
@@ -977,9 +1010,7 @@ all worker agents contribute to that branch.
 
 ## Understand the multi-agent workflow
 
-Only the `modernize` agent is user-invocable. Do not select an execution
-coordinator or worker directly. The orchestrator loads the existing plan and
-delegates its tasks through the following hierarchy:
+The orchestrator loads the existing plan and delegates its tasks through the following hierarchy:
 
 ![Modernization agent hierarchy from orchestrator and coordinators to specialized workers and build validation](assets/agents-flowchart.png)
 
@@ -990,20 +1021,20 @@ The execution coordinator groups related Java and Spring Boot upgrades into a si
 Model choice affects reasoning quality, tool use, speed, and AI credits consumption.
 
 Choose a specific model for the implementation session, or leave the model set
-to **Auto** and let GitHub Copilot select one. Record the selected model so you can compare execution time, tool calls, and results with
+to **Copilot Fusion** and let GitHub Copilot select one. Record the selected model so you can compare execution time, tool calls, and results with
 another run after the workshop.
 
 <div data-visible="$$copilot_app$$">
 
 Use the model picker in the GitHub Copilot app to select a model for the new
-implementation session, or leave it set to **Auto**.
+implementation session, or leave it set to **Copilot Fusion**.
 
 </div>
 
 <div data-visible="$$copilot_cli$$">
 
 Enter `/model` in GitHub Copilot CLI and select a model for the implementation
-session, or leave the model set to **Auto**.
+session, or leave the model set to **Copilot Fusion**.
 
 </div>
 
@@ -1011,16 +1042,14 @@ session, or leave the model set to **Auto**.
 
 <div data-visible="$$copilot_app$$">
 
-Remain in the completed planning session after approving the plan. From that same session, send the following handoff prompt:
+Remain in the completed Project session after approving the plan. From that same session, send the following handoff prompt:
 
 ```text
-Start a new session with the modernize agent in Autopilot mode using Auto model. In that new session, execute the approved modernization plan for the Order Service from @plan.md. Use @tasks.json as the source of truth, enforce the rulebook, and respect every dependency and validation gate.
+Start a new order-service-backend session with the modernize agent in Autopilot mode, using a branch or worktree that contains the approved plan, task graph, and Level 2 guardrails. In that session, execute the approved modernization plan from .github/modernize/<plan-name>/plan.md. Use .github/modernize/<plan-name>/tasks.json as the source of truth, enforce the rulebook, and respect every dependency and validation gate. Leave the planning session unchanged.
 ```
 ![Planning session creating a separate Autopilot implementation session from the approved plan](assets/start-implementation.png)
 
-Copilot creates a separate implementation session and worktree while leaving the approved planning session unchanged. Open the new session from the repository session list, then verify that it uses the `modernize` agent, runs in **Autopilot** mode, and references the approved `plan.md` and `tasks.json` before implementation begins.
-
-![Modernize Autopilot session delegating the approved plan to the execution coordinator](assets/execute-session.png)
+Copilot creates a separate implementation session and worktree while leaving the approved planning session unchanged. Open the new session from the Project Overview session list, then verify that it runs in **Autopilot** mode, and references the approved `plan.md` and `tasks.json` before implementation begins.
 
 </div>
 
@@ -1049,8 +1078,6 @@ Let the orchestration finish before editing files in the implementation worktree
 </div>
 
 <div data-visible="$$copilot_app$$">
-
-The session delegates implementation tasks to background subagents. Open the **Background** view to inspect which specialized agent owns each task and to follow its progress.
 
 ![Implementation session with the execution coordinator running in the Background activity panel](assets/execution-background-session.png)
 
@@ -1106,7 +1133,7 @@ Autopilot removes repetitive approval prompts; it does not remove quality gates.
 
 ## Step 4: Review the execution result
 
-When all workers return, inspect the final execution summary generated as well as the detailed Markdown migration report generated (`my-migration-report.md`).
+When all workers return, inspect the final execution summary log generated.
 
 It should state most information relevant to the modernization process:
 
@@ -1139,7 +1166,7 @@ Review the branch history and working tree before continuing to running your own
 ## Step 5: Verify independently
 
 Agent-reported validation is useful evidence, but it does not replace your own
-acceptance check. From the Order Service directory, run:
+acceptance check. From your `order-service-backend` repository, run:
 
 ```bash
 mvn clean test
@@ -1169,7 +1196,7 @@ Finally, start the frontend and confirm that its order list and create-order
 workflow still work against the modernized API:
 
 ```bash
-cd frontend
+cd ../order-service-frontend
 npm install
 npm run dev
 ```
@@ -1178,7 +1205,34 @@ Compare these results with the Level 1 baseline. Record any behavior change,
 warning, failed test, or plan deviation before moving to the quality and
 security review in Level 4.
 
-Push your changes to the remote repository and open a PR for the modernization branch.
+## Ship the modernization as Stacked PRs
+
+The modernization touched many files: build configuration, framework APIs,
+application code, tests, and documentation. Agents let teams produce more code,
+faster, but reviewers still have to understand and approve it. The bottleneck
+shifts from **writing code** to **reviewing code**, and one very large PR makes
+that worse.
+
+**[Stacked pull requests](https://github.github.com/gh-stack/)** address this by
+splitting a large change into an ordered chain of small PRs. Each PR targets the
+branch below it, so reviewers only see the changes for that layer:
+
+
+### 3. Ask Copilot to create the stack
+
+Enter this prompt in the GitHub Copilot Project session:
+
+```text
+Use the GitHub CLI gh-stack extension to split the completed modernization
+into a stack of pull requests. Group related changes into layers and put
+prerequisites first. Show me the proposed layers and base branches for
+approval before pushing branches or opening pull requests.
+```
+
+Once the order looks right, ask Copilot to proceed. Open the PRs on GitHub and
+check that each base branch and diff matches the plan.
+
+![Stacked pull requests created with gh-stack](assets/gh-stack-prs.png)
 
 ---
 
@@ -1240,13 +1294,13 @@ Review each comment and decide whether to apply, discuss, or dismiss it. Copilot
 
 <div data-hidden="$$copilot_cli$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"> Use GitHub Copilot CLI </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_cli:1'); window.location.href = url"><img src="assets/copilot-cli-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot CLI </button>
 
 </div>
 
 <div data-hidden="$$copilot_app$$">
 
-<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"> Use GitHub Copilot App </button>
+<button onclick="const url = new window.URL(window.location.href); url.searchParams.set('vars', 'copilot_app:1'); window.location.href = url"><img src="assets/copilot-app-logo.png" alt="" height="20" style="display: inline-block; vertical-align: middle; margin: 0 6px 0 0;">Use GitHub Copilot App </button>
 
 </div>
 
@@ -1256,13 +1310,11 @@ The last step of your job is to be able to present your work to your team or sta
 
 GitHub Copilot maintain a local history of your sessions and it's very easy for you to request a summary or generate a presentation based on your work history.
 
-Open a new Copilot session and select a medium model like `GPT-5.6 Luna` for example and type the following prompt:
+In the GitHub Copilot Project session, type the following prompt:
 
 ```bash
-Generate a markdown report listing all operations done in all copilot session on this folder for the past 24 hours, detailing which model has been used and how many AI Credit where consumed and many other details
+Generate a markdown report listing all operations done in this GitHub copilot Project session, detailing which model has been used and how many AI Credit where consumed and many other details
 ```
-
-![Session Report generated CLI](assets/cli-session-report-generated.png)
 
 Open the report file in preview mode to review the generated content.
 
@@ -1281,32 +1333,27 @@ First, you will need to add the `anthropic/skills` marketplace and install the `
 /plugin install document-skills@anthropic-agent-skills
 ```
 
+This plugin adds capabilities to generate documents such as Excel, Word, PowerPoint, and PDF.
+
 </div>
 
 <div data-visible="$$copilot_app$$">
 
-First, add the `anthropics/skills` marketplace and install the `document-skills` plugin:
+We will use the canvas to create and edit our PowerPoint presentation interactively.
+A canvas is an interface in the GitHub Copilot app where developers and agents can collaborate in real time.
 
-Select **Customize** in the left sidebar to open the app's customization settings.
+The agent can update the canvas as it works, and you can interact with that same workspace through clicks, edits, and other actions. Your interactions can be sent back to the agents or processed locally by the canvas.
 
-![GitHub Copilot app sidebar with Customize highlighted](assets/github-app-customize.png)
+The GitHub Copilot app has built-in support for creating and editing Office files, including a PowerPoint canvas. There is no plugin or custom skill to install: describe the presentation you want, review it in the canvas, then ask Copilot for any changes in the same session.
 
-Open the **Plugins** tab. Under **Available**, select the gear icon next to the marketplace filter to open **Manage marketplaces**. Enter `anthropics/skills` in the **Source** field and select **Add**. If **anthropic-agent-skills** is already listed, you can skip adding it again.
-
-![GitHub Copilot app Manage marketplaces dialog for adding a plugin source](assets/manage-marketplace.png)
-
-Close the dialog and search for `document-skills` in the **Plugins** tab. Select **Install** for the plugin from **anthropic-agent-skills**, then confirm that it appears under **Installed** with its toggle enabled, as shown below.
-
-![GitHub Copilot app Plugins view with document-skills installed and enabled](assets/document-skills.png)
+To learn more, see [Creating and editing Office files in the GitHub Copilot app](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-office-files#about-office-files-in-the-github-copilot-app).
 
 </div>
 
-This plugin add capabilities to generate documents such as Excel, Word, PowerPoint, and PDF.
-
-Now switch to `autopilot` mode and ask to copilot to generate the PPT for you:
+In the Project session, ask GitHub Copilot to generate the PPT for you:
 
 ```bash
-Using the files in @.github/modernize and the sessions report, and using document-skills anthropics/skills plugin create a 4 slides PowerPoint presentation including the highlight of this migration, with all the technical and business impacts, add details on how we ensure quality and finish with a dashboard style final slide focused on the AI usage and cost for this migration. Use Playwright for adding screen capture. Make it modern and visually appealing.
+Create a 4 slides PowerPoint presentation including the highlight of this migration, with all the technical and business impacts, add details on how we ensure quality and finish with a dashboard style final slide focused on the AI usage and cost for this migration. Use Playwright for adding screen capture. Make it modern and visually appealing.
 ```
 
 Once finished open and review the document and you are ready to go!
